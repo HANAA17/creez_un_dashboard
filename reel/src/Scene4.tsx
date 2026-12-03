@@ -66,6 +66,6 @@ export const Scene4: React.FC = () => (
     {APPS.map((_, i) => (
       <Tile key={i} i={i} />
     ))}
-    <Caption lines={['20 applications. Des dizaines', 'de rapports automatisés.']} />
+    <Caption lines={['20 applications.', 'Des rapports automatisés.']} />
   </AbsoluteFill>
 );
