@@ -1,0 +1,149 @@
+{
+ "duration": 71.759,
+ "scenes": [
+  {
+   "id": "s1",
+   "t0": 0.35,
+   "t1": 8.753,
+   "phrases": [
+    {
+     "text": "Only one country in Africa touches both the Atlantic Ocean and the Mediterranean Sea.",
+     "t0": 0.35,
+     "t1": 6.558
+    },
+    {
+     "text": "This is Morocco.",
+     "t0": 6.738,
+     "t1": 8.253
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "t0": 8.753,
+   "t1": 18.167,
+   "phrases": [
+    {
+     "text": "It sits at Africa's north-western corner,",
+     "t0": 8.753,
+     "t1": 11.59
+    },
+    {
+     "text": "just fourteen kilometres from Europe.",
+     "t0": 11.77,
+     "t1": 14.458
+    },
+    {
+     "text": "That narrow gap is the Strait of Gibraltar.",
+     "t0": 14.638,
+     "t1": 17.667
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "t0": 18.167,
+   "t1": 29.843,
+   "phrases": [
+    {
+     "text": "Whoever crossed it shaped history.",
+     "t0": 18.167,
+     "t1": 20.343
+    },
+    {
+     "text": "Phoenician traders built ports here nearly three thousand years ago.",
+     "t0": 20.523,
+     "t1": 25.025
+    },
+    {
+     "text": "Later, Rome ruled the north as Mauretania Tingitana.",
+     "t0": 25.205,
+     "t1": 29.343
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "t0": 29.843,
+   "t1": 36.082,
+   "phrases": [
+    {
+     "text": "In seven eleven, Tariq ibn Ziyad led an army across the strait into Iberia.",
+     "t0": 29.843,
+     "t1": 35.582
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "t0": 36.082,
+   "t1": 49.09,
+   "phrases": [
+    {
+     "text": "Then came dynasties.",
+     "t0": 36.082,
+     "t1": 37.725
+    },
+    {
+     "text": "The Idrisids founded Fez in seven eighty-nine.",
+     "t0": 37.905,
+     "t1": 41.51
+    },
+    {
+     "text": "Almoravids, Almohads, Saadians followed,",
+     "t0": 41.69,
+     "t1": 44.911
+    },
+    {
+     "text": "and the Alaouites have ruled since sixteen sixty-six.",
+     "t0": 45.091,
+     "t1": 48.59
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "t0": 49.09,
+   "t1": 60.766,
+   "phrases": [
+    {
+     "text": "Inside, the land is dramatic.",
+     "t0": 49.09,
+     "t1": 51.714
+    },
+    {
+     "text": "The Atlas Mountains rise to four thousand one hundred sixty-seven metres at Toubkal,",
+     "t0": 51.894,
+     "t1": 57.462
+    },
+    {
+     "text": "and to the south, the Sahara begins.",
+     "t0": 57.642,
+     "t1": 60.266
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "t0": 60.766,
+   "t1": 71.759,
+   "phrases": [
+    {
+     "text": "Independent again since nineteen fifty-six,",
+     "t0": 60.766,
+     "t1": 63.881
+    },
+    {
+     "text": "Morocco remains a bridge between continents,",
+     "t0": 64.061,
+     "t1": 67.282
+    },
+    {
+     "text": "where two seas and thousands of years of history meet.",
+     "t0": 67.462,
+     "t1": 71.259
+    }
+   ]
+  }
+ ]
+}
