@@ -21,3 +21,9 @@ Même sujet et mêmes scènes que la version anglaise (voir README.md). Durée v
 - **ElevenLabs** : aucun connecteur, aucune clé, hôte `api.elevenlabs.io` refusé par le proxy. Mon seul moteur vocal local (Kokoro) ne parle pas arabe : je ne peux pas produire une voix darija crédible.
 - **Hypermotion** : aucun outil ni connecteur, hôte refusé. Je ne connais pas son API et n'invente pas d'appels.
 - Possible : rendre les visuels avec mon moteur actuel (cartes en canvas) avec texte arabe et sous-titres darija, une fois l'audio réel disponible pour caler le montage.
+
+## Statut (mise à jour)
+- Voix off générée avec ElevenLabs (voix « Saad – Moroccan Mystery Storyteller », modèle eleven_v4), vitesse accélérée de 1,11× pour tenir en 74 s.
+- Visuels : moteur de cartes maison (pas Hypermotion). Texte arabe en Noto Sans Arabic, de droite à gauche.
+- Sorties : `out/morocco_explainer_darija_9x16.mp4`, `out/morocco_subtitles_darija.srt`.
+- Non vérifié : la qualité du darija et la prononciation (je n'ai pas pu écouter l'audio, seulement contrôler durées et horodatages). Relecture par un locuteur natif nécessaire.

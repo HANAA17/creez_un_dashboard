@@ -1,5 +1,5 @@
-import json, numpy as np, soundfile as sf
-SR=48000; TL=json.load(open('timeline.json')); D=TL['duration']+0.5; n=int(D*SR); t=np.arange(n)/SR
+import json, os, numpy as np, soundfile as sf
+SR=48000; TL=json.load(open(os.environ.get('TLF','timeline.json'))); D=TL['duration']+0.5; n=int(D*SR); t=np.arange(n)/SR
 rng=np.random.default_rng(3)
 def env(a,b,c,d): return np.clip((t-a)/max(b-a,1e-6),0,1)*(1-np.clip((t-c)/max(d-c,1e-6),0,1))
 # --- pad: slow chord progression (Dm9, Bbmaj7, Fmaj7, Csus) 9s each, detuned saws -> lowpassed by additive sines
@@ -67,8 +67,8 @@ for at,y in ev:
 # gentle sea/wind bed for scenes 1-3
 bed=lp(noise(D),500)*0.9*env(0,3,S['s3']['t1'],S['s3']['t1']+2)*(0.6+0.4*np.sin(2*np.pi*t/9))
 mus=music/np.max(np.abs(music))*0.55
-sf.write('music.wav',np.stack([mus,np.roll(mus,40)],1),SR)
+sf.write(os.environ.get('SUF','')+'music.wav',np.stack([mus,np.roll(mus,40)],1),SR)
 fx=sfx+bed*0.35
 fx=fx/ max(1e-6,np.max(np.abs(fx)))*0.6
-sf.write('sfx.wav',np.stack([fx,fx],1),SR)
+sf.write(os.environ.get('SUF','')+'sfx.wav',np.stack([fx,fx],1),SR)
 print('ok',D)
