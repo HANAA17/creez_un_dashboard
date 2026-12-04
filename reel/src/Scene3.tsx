@@ -31,7 +31,7 @@ const Kpi: React.FC<{label: string; value: string; sub?: string; subColor?: stri
 export const Scene3: React.FC = () => {
   const f = useCurrentFrame();
   // mise à jour des chiffres après le clic (image 126 → 146)
-  const u = prog(f, 106, 126, easeOut);
+  const u = prog(f, 80, 100, easeOut);
   const ca = lerp(12.4, 13.1, u);
   const marge = lerp(31.2, 32.0, u);
   const ecart = lerp(-2.1, -1.4, u);
@@ -41,14 +41,14 @@ export const Scene3: React.FC = () => {
   // curseur et clic
   const BX = 485;
   const BY = 1564;
-  const mv = prog(f, 76, 100, ease);
+  const mv = prog(f, 52, 74, ease);
   const cx = lerp(820, BX + 70, mv);
   const cy = lerp(1180, BY + 14, mv);
-  const click = f >= 104 && f < 112;
+  const click = f >= 78 && f < 86;
   const press = click ? 0.94 : 1;
-  const ripple = prog(f, 104, 122, easeOut);
-  const spin = prog(f, 106, 128, ease) * 360;
-  const btnIn = usePop(66, 12, 190);
+  const ripple = prog(f, 78, 96, easeOut);
+  const spin = prog(f, 80, 102, ease) * 360;
+  const btnIn = usePop(48, 12, 190);
 
   // histogramme
   const chartW = 800;
@@ -58,7 +58,7 @@ export const Scene3: React.FC = () => {
   // courbe
   const pts = TREND.map((v, i) => [i * (800 / 11) + 20, 190 - (v / 100) * 170] as const);
   const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-  const drawn = prog(f, 66, 96, ease);
+  const drawn = prog(f, 46, 68, ease);
   const len = 1000;
 
   return (
@@ -67,14 +67,14 @@ export const Scene3: React.FC = () => {
       {/* panneau tableau de bord */}
       <div style={{position: 'absolute', left: 30, top: 385, width: 910, height: 1256, background: C.grey, borderRadius: 40, padding: 22, boxSizing: 'border-box', boxShadow: '0 30px 80px rgba(0,0,0,0.45)'}}>
         <div style={{display: 'flex', flexWrap: 'wrap', gap: 18, width: 866}}>
-          <Kpi label="Chiffre d’affaires" value={`${fmt(ca)}${NB}M${NB}MAD`} sub={`+${delta}${NB}%`} subColor={C.teal} accent={C.teal} start={14} />
-          <Kpi label="Marge brute" value={`${fmt(marge)}${NB}%`} accent={C.navy3} start={20} />
-          <Kpi label="Écart budget" value={`${fmt(ecart).replace('-', '−')}${NB}%`} sub={u > 0.5 ? 'En amélioration' : 'Sous le budget'} subColor={u > 0.5 ? C.teal : C.red} accent={C.red} start={26} />
-          <Kpi label="Trésorerie" value={`${fmt(treso)}${NB}M${NB}MAD`} accent={C.navy3} start={32} />
+          <Kpi label="Chiffre d’affaires" value={`${fmt(ca)}${NB}M${NB}MAD`} sub={`+${delta}${NB}%`} subColor={C.teal} accent={C.teal} start={10} />
+          <Kpi label="Marge brute" value={`${fmt(marge)}${NB}%`} accent={C.navy3} start={14} />
+          <Kpi label="Écart budget" value={`${fmt(ecart).replace('-', '−')}${NB}%`} sub={u > 0.5 ? 'En amélioration' : 'Sous le budget'} subColor={u > 0.5 ? C.teal : C.red} accent={C.red} start={18} />
+          <Kpi label="Trésorerie" value={`${fmt(treso)}${NB}M${NB}MAD`} accent={C.navy3} start={22} />
         </div>
 
         {/* histogramme Budget vs Réel */}
-        <Card start={40} style={{marginTop: 18, width: 866, height: 430, padding: '20px 22px'}}>
+        <Card start={26} style={{marginTop: 18, width: 866, height: 430, padding: '20px 22px'}}>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
             <div style={{fontSize: 30, fontWeight: 800, color: C.ink}}>Budget vs Réel</div>
             <div style={{display: 'flex', gap: 22, fontSize: 24, fontWeight: 700, color: '#5B7083', alignItems: 'center'}}>
@@ -87,7 +87,7 @@ export const Scene3: React.FC = () => {
               <line key={i} x1="0" x2={chartW} y1={chartH - i * 80 + 0.5} y2={chartH - i * 80 + 0.5} stroke="#E3EAEF" strokeWidth="2" />
             ))}
             {MONTHS.map((m, i) => {
-              const gp = prog(f, 50 + i * 2, 70 + i * 2, easeOut);
+              const gp = prog(f, 32 + i * 1.5, 48 + i * 1.5, easeOut);
               const real = lerp(REEL0[i], REEL1[i], u);
               const h1 = (BUDGET[i] / 90) * chartH * gp;
               const h2 = (real / 90) * chartH * gp;
@@ -103,7 +103,7 @@ export const Scene3: React.FC = () => {
         </Card>
 
         {/* courbe de tendance */}
-        <Card start={58} style={{marginTop: 18, width: 866, height: 240, padding: '14px 22px'}}>
+        <Card start={38} style={{marginTop: 18, width: 866, height: 240, padding: '14px 22px'}}>
           <div style={{fontSize: 30, fontWeight: 800, color: C.ink}}>Tendance du chiffre d’affaires</div>
           <svg width={840} height={190} style={{marginTop: 0}}>
             <defs>
@@ -120,7 +120,7 @@ export const Scene3: React.FC = () => {
 
         {/* bouton Actualiser */}
         <div style={{position: 'absolute', left: 22 + (866 - 440) / 2, top: 1124, width: 440, height: 110, transform: `scale(${btnIn * press})`}}>
-          {f >= 104 && (
+          {f >= 78 && (
             <div style={{position: 'absolute', inset: -4, borderRadius: 40, border: `6px solid ${C.teal}`, transform: `scale(${1 + ripple * 0.35})`, opacity: 1 - ripple}} />
           )}
           <div style={{width: '100%', height: '100%', background: C.navy, borderRadius: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, color: '#fff', fontSize: 44, fontWeight: 800, boxShadow: '0 10px 24px rgba(15,42,61,0.35)'}}>
@@ -130,8 +130,8 @@ export const Scene3: React.FC = () => {
         </div>
       </div>
 
-      {f >= 70 && <Cursor x={cx} y={cy} scale={click ? 0.88 : 1} />}
-      <Caption lines={['Maintenant : tout se met', 'à jour en un clic']} icon={f >= 104 ? <CheckCircle /> : <div style={{width: 90}} />} iconStart={106} />
+      {f >= 50 && <Cursor x={cx} y={cy} scale={click ? 0.88 : 1} />}
+      <Caption lines={['Maintenant : tout se met', 'à jour en un clic']} icon={f >= 78 ? <CheckCircle /> : <div style={{width: 90}} />} iconStart={80} />
     </AbsoluteFill>
   );
 };

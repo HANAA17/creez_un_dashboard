@@ -28,7 +28,7 @@ const APPS: {n: string; g: GlyphName; r?: number}[] = [
 
 const Tile: React.FC<{i: number}> = ({i}) => {
   const f = useCurrentFrame();
-  const at = 8 + i * 4;
+  const at = Math.round(8 + i * 2.5);
   const p = usePop(at, 10, 220);
   const lit = prog(f, at, at + 5, easeOut);
   const a = APPS[i];
