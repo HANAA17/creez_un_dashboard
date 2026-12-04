@@ -52,10 +52,10 @@ export const Main: React.FC<{debug?: boolean}> = ({debug}) => {
   const S = (from: number, dur: number, el: React.ReactNode) => <Sequence from={from} durationInFrames={dur} layout="none">{el}</Sequence>;
   return (
     <AbsoluteFill style={{background: C.navy, overflow: 'hidden'}}>
-      {S(0, 120, <Scene1 />)}
-      {S(120, 120, <Scene2 />)}
-      {S(240, 150, <Scene3 />)}
-      {S(390, 120, <Scene4 />)}
+      {S(0, 120, <Scene4 />)}
+      {S(120, 120, <Scene1 />)}
+      {S(240, 120, <Scene2 />)}
+      {S(360, 150, <Scene3 />)}
       {S(510, 90, <Scene5 />)}
       {S(600, 90, <Scene6 />)}
       {BOUNDS.map((b) => <Wipe key={b} at={b} />)}
