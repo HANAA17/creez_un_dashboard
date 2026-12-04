@@ -21,9 +21,10 @@ const cellText = (r: number, c: number) => {
 export const Scene1: React.FC = () => {
   const frame = useCurrentFrame();
   const cols = 8, rows = 90, cw = 135, ch = 64;
-  const y = -(frame * 44);
+  const scroll = frame * 44;
+  const r0 = Math.floor(scroll / ch);
   const cells: React.ReactNode[] = [];
-  for (let r = 0; r < rows; r++)
+  for (let r = r0; r < Math.min(rows, r0 + 32); r++)
     for (let c = 0; c < cols; c++) {
       const t = cellText(r, c);
       const bad = t.startsWith('#');
@@ -32,7 +33,7 @@ export const Scene1: React.FC = () => {
         <div
           key={r * 10 + c}
           style={{
-            position: 'absolute', left: c * cw, top: r * ch, width: cw, height: ch,
+            position: 'absolute', left: c * cw, top: r * ch - scroll, width: cw, height: ch,
             border: '1px solid rgba(15,42,61,0.25)', boxSizing: 'border-box', padding: '0 10px',
             display: 'flex', alignItems: 'center', justifyContent: x < 0.5 ? 'flex-end' : 'flex-start',
             fontFamily: FONT_MONO, fontSize: 24, fontWeight: bad ? 800 : 500, whiteSpace: 'nowrap', overflow: 'hidden',
@@ -49,7 +50,7 @@ export const Scene1: React.FC = () => {
     <AbsoluteFill>
       <Background />
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, overflow: 'hidden', opacity: 0.85}}>
-        <div style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${y}px) rotate(0deg)`, width: cols * cw}}>{cells}</div>
+        <div style={{position: 'absolute', left: 0, top: 0, width: cols * cw}}>{cells}</div>
       </div>
       <AbsoluteFill style={{background: 'radial-gradient(700px 700px at 50% 50%, rgba(15,42,61,0.78), rgba(15,42,61,0.25))'}} />
       <SafeBox>
