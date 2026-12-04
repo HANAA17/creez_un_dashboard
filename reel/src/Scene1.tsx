@@ -38,7 +38,7 @@ const CW = 146;
 const GUT = 58;
 const RH = 56;
 
-export const Scene1: React.FC = () => {
+export const Scene1: React.FC<{noCaption?: boolean}> = ({noCaption}) => {
   const f = useCurrentFrame();
   const scroll = f * 38;
   const dx = Math.sin(f * 1.9) * 8 + Math.sin(f * 4.3) * 4;
@@ -46,10 +46,10 @@ export const Scene1: React.FC = () => {
   const rot = Math.sin(f * 1.3) * 0.7;
   const blink = (Math.sin(f * 0.7) + 1) / 2;
   const badges = [
-    {x: 90, y: 760, at: 26, rot: -7},
-    {x: 520, y: 1040, at: 48, rot: 5},
-    {x: 150, y: 1330, at: 70, rot: -4},
-    {x: 560, y: 560, at: 38, rot: 6},
+    {x: 90, y: 760, at: 10, rot: -7},
+    {x: 520, y: 1040, at: 30, rot: 5},
+    {x: 150, y: 1330, at: 44, rot: -4},
+    {x: 560, y: 560, at: 20, rot: 6},
   ];
   return (
     <AbsoluteFill style={{background: '#fff', fontFamily: FONT, overflow: 'hidden'}}>
@@ -89,7 +89,7 @@ export const Scene1: React.FC = () => {
       {badges.map((b, i) => (
         <Badge key={i} {...b} />
       ))}
-      <Caption lines={['J’ai déployé 20', 'applications Power BI']} icon={<BarsIcon />} />
+      {!noCaption && <Caption lines={['J’ai déployé 20', 'applications Power BI']} icon={<BarsIcon />} />}
     </AbsoluteFill>
   );
 };
@@ -97,7 +97,7 @@ export const Scene1: React.FC = () => {
 const Badge: React.FC<{x: number; y: number; at: number; rot: number}> = ({x, y, at, rot}) => {
   const p = usePop(at, 8, 220);
   const f = useCurrentFrame();
-  const out = 1 - prog(f, at + 40, at + 52, easeOut);
+  const out = 1 - prog(f, at + 30, at + 40, easeOut);
   return (
     <div style={{position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg) scale(${p * (0.6 + 0.4 * out)})`, opacity: out, background: C.red, color: '#fff', fontWeight: 900, fontSize: 70, padding: '10px 34px', borderRadius: 20, boxShadow: '0 16px 40px rgba(0,0,0,0.4)', border: '5px solid #fff', letterSpacing: -1}}>
       #REF!

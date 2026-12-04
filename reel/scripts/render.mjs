@@ -17,8 +17,8 @@ const common = {serveUrl, browserExecutable, chromiumOptions, logLevel: 'warn'};
 
 // image représentative (fin d'animation) de chaque scène
 const FRAMES = [
-  ['scene1_chaos', 78], ['scene2_temps', 108 + 100], ['scene3_transformation', 234 + 98],
-  ['scene4_echelle', 432 + 60], ['scene5_ia', 342 + 78], ['scene6_cta', 504 + 100],
+  ['scene1_20_applications', 80], ['scene2a_avant_chaos', 108 + 40], ['scene2b_avant_temps', 108 + 112],
+  ['scene3_transformation', 234 + 98], ['scene4_ia', 342 + 78], ['scene5_cta', 432 + 170],
 ];
 
 if (mode === 'previews' || mode === 'guides') {

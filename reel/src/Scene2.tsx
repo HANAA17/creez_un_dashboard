@@ -25,14 +25,14 @@ const KeyChip: React.FC<{label: string; active: boolean}> = ({label, active}) =>
   <div style={{padding: '8px 26px', borderRadius: 16, fontSize: 40, fontWeight: 800, fontFamily: FONT, background: active ? C.teal : C.navy2, color: active ? C.navy : C.grey, border: `4px solid ${active ? C.teal : C.navy3}`, transform: `translateY(${active ? 6 : 0}px)`}}>{label}</div>
 );
 
-export const Scene2: React.FC = () => {
+export const Scene2: React.FC<{noCaption?: boolean}> = ({noCaption}) => {
   const f = useCurrentFrame();
-  const clockIn = usePop(8, 11, 150);
-  const counter = prog(f, 14, 100, ease);
+  const clockIn = usePop(2, 11, 150);
+  const counter = prog(f, 4, 52, ease);
   const hours = counter * 6;
   const label = counter >= 1 ? '6' : fmt(hours, 1);
-  const cnt = usePop(14, 10, 180);
-  const pulse = counter >= 1 ? 1 + 0.04 * Math.sin((f - 100) * 0.5) : 1;
+  const cnt = usePop(4, 10, 180);
+  const pulse = counter >= 1 ? 1 + 0.04 * Math.sin((f - 52) * 0.5) : 1;
   const chipPhase = Math.floor(f / 6) % 2 === 0;
   return (
     <AbsoluteFill style={{fontFamily: FONT}}>
@@ -52,10 +52,10 @@ export const Scene2: React.FC = () => {
         <KeyChip label="Ctrl + V" active={!chipPhase} />
       </div>
       {/* icônes copier-coller qui se répètent */}
-      <Row y={1250} dir={1} speed={9} f={f} opacity={prog(f, 6, 20)} />
-      <Row y={1390} dir={-1} speed={12} f={f} opacity={prog(f, 12, 26)} />
-      <Row y={1530} dir={1} speed={15} f={f} opacity={prog(f, 18, 32) * 0.9} />
-      <Caption lines={['Avant : des heures de', 'copier-coller chaque mois']} />
+      <Row y={1250} dir={1} speed={9} f={f} opacity={prog(f, 0, 10)} />
+      <Row y={1390} dir={-1} speed={12} f={f} opacity={prog(f, 4, 14)} />
+      <Row y={1530} dir={1} speed={15} f={f} opacity={prog(f, 8, 18) * 0.9} />
+      {!noCaption && <Caption lines={['Avant : des heures de', 'copier-coller chaque mois']} />}
     </AbsoluteFill>
   );
 };

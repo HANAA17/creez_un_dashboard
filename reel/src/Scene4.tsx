@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {Glyph, GlyphName} from './icons';
+import {BarsIcon, Glyph, GlyphName} from './icons';
 import {C, Caption, FONT, NavyBg, easeOut, prog, usePop} from './theme';
 
 const APPS: {n: string; g: GlyphName; r?: number}[] = [
@@ -28,7 +28,7 @@ const APPS: {n: string; g: GlyphName; r?: number}[] = [
 
 const Tile: React.FC<{i: number}> = ({i}) => {
   const f = useCurrentFrame();
-  const at = Math.round(8 + i * 2.5);
+  const at = 8 + i * 3;
   const p = usePop(at, 10, 220);
   const lit = prog(f, at, at + 5, easeOut);
   const a = APPS[i];
@@ -66,6 +66,6 @@ export const Scene4: React.FC = () => (
     {APPS.map((_, i) => (
       <Tile key={i} i={i} />
     ))}
-    <Caption lines={['20 applications.', 'Des rapports automatisés.']} />
+    <Caption lines={['J’ai déployé 20', 'applications Power BI']} icon={<BarsIcon />} />
   </AbsoluteFill>
 );
