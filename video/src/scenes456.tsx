@@ -30,7 +30,7 @@ const Icon: React.FC<{k: string; s: number; c: string}> = ({k, s, c}) => {
   return <svg width={s} height={s} viewBox="0 0 48 48">{g}</svg>;
 };
 
-export const Scene4: React.FC = () => {
+export const Scene4: React.FC<{step?: number; base?: number}> = ({step = 4.2, base = 8}) => {
   const frame = useCurrentFrame();
   const tw = (BOX_W - 3 * 18) / 4, th = 214;
   return (
@@ -40,7 +40,7 @@ export const Scene4: React.FC = () => {
         <Caption text="20 تطبيق. عشرات ديال الرابورات أوتوماتيك" size={72} style={{position: 'absolute', top: 0, left: 0, width: BOX_W}} />
         <div dir="rtl" style={{position: 'absolute', top: 275, left: 0, width: BOX_W, display: 'flex', flexWrap: 'wrap', gap: 18}}>
           {NAMES.map((n, i) => {
-            const d = 8 + i * 4.2;
+            const d = base + i * step;
             const lit = frame >= d;
             const p = usePop(d, 11, 160);
             const pp = usePop(d + 8, 12, 160);
