@@ -31,7 +31,7 @@ const Kpi: React.FC<{label: string; value: string; sub?: string; subColor?: stri
 export const Scene3: React.FC = () => {
   const f = useCurrentFrame();
   // mise à jour des chiffres après le clic (image 126 → 146)
-  const u = prog(f, 126, 146, easeOut);
+  const u = prog(f, 106, 126, easeOut);
   const ca = lerp(12.4, 13.1, u);
   const marge = lerp(31.2, 32.0, u);
   const ecart = lerp(-2.1, -1.4, u);
@@ -41,14 +41,14 @@ export const Scene3: React.FC = () => {
   // curseur et clic
   const BX = 485;
   const BY = 1564;
-  const mv = prog(f, 96, 122, ease);
+  const mv = prog(f, 76, 100, ease);
   const cx = lerp(820, BX + 70, mv);
   const cy = lerp(1180, BY + 14, mv);
-  const click = f >= 124 && f < 132;
+  const click = f >= 104 && f < 112;
   const press = click ? 0.94 : 1;
-  const ripple = prog(f, 124, 142, easeOut);
-  const spin = prog(f, 126, 148, ease) * 360;
-  const btnIn = usePop(86, 12, 190);
+  const ripple = prog(f, 104, 122, easeOut);
+  const spin = prog(f, 106, 128, ease) * 360;
+  const btnIn = usePop(66, 12, 190);
 
   // histogramme
   const chartW = 800;
@@ -120,7 +120,7 @@ export const Scene3: React.FC = () => {
 
         {/* bouton Actualiser */}
         <div style={{position: 'absolute', left: 22 + (866 - 440) / 2, top: 1124, width: 440, height: 110, transform: `scale(${btnIn * press})`}}>
-          {f >= 124 && (
+          {f >= 104 && (
             <div style={{position: 'absolute', inset: -4, borderRadius: 40, border: `6px solid ${C.teal}`, transform: `scale(${1 + ripple * 0.35})`, opacity: 1 - ripple}} />
           )}
           <div style={{width: '100%', height: '100%', background: C.navy, borderRadius: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, color: '#fff', fontSize: 44, fontWeight: 800, boxShadow: '0 10px 24px rgba(15,42,61,0.35)'}}>
@@ -130,8 +130,8 @@ export const Scene3: React.FC = () => {
         </div>
       </div>
 
-      {f >= 90 && <Cursor x={cx} y={cy} scale={click ? 0.88 : 1} />}
-      <Caption lines={['Maintenant : tout se met', 'à jour en un clic']} icon={f >= 124 ? <CheckCircle /> : <div style={{width: 90}} />} iconStart={126} />
+      {f >= 70 && <Cursor x={cx} y={cy} scale={click ? 0.88 : 1} />}
+      <Caption lines={['Maintenant : tout se met', 'à jour en un clic']} icon={f >= 104 ? <CheckCircle /> : <div style={{width: 90}} />} iconStart={106} />
     </AbsoluteFill>
   );
 };

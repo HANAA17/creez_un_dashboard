@@ -10,7 +10,7 @@ import {Cover} from './Cover';
 import {C, FONT, Guides, Wipe} from './theme';
 
 // Découpage (30 fps) : 0-4 s | 4-8 s | 8-13 s | 13-17 s | 17-20 s | 20-24 s
-export const BOUNDS = [0, 120, 240, 390, 510, 600, 720];
+export const BOUNDS = [0, 120, 240, 390, 510, 600, 750];
 
 export const Reel: React.FC<{guides?: boolean}> = ({guides = false}) => (
   <AbsoluteFill style={{background: C.navy, fontFamily: FONT}}>
@@ -32,7 +32,7 @@ export const Reel: React.FC<{guides?: boolean}> = ({guides = false}) => (
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="Reel" component={Reel} durationInFrames={720} fps={30} width={1080} height={1920} defaultProps={{guides: false}} />
+    <Composition id="Reel" component={Reel} durationInFrames={750} fps={30} width={1080} height={1920} defaultProps={{guides: false}} />
     <Composition id="Cover" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{guides: false}} />
   </>
 );
