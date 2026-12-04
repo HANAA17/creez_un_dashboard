@@ -75,7 +75,7 @@ export const MainVoix: React.FC<{debug?: boolean}> = ({debug}) => {
       {S(210, 129, <Scene2 />)}
       {S(339, 150, <Scene3 />)}
       {S(489, 105, <Scene5 />)}
-      {S(594, 156, <Scene6 dAt={100} pressAt={128} />)}
+      {S(594, 156, <Scene6 dAt={80} pressAt={134} />)}
       {BOUNDS_VOIX.map((b) => <Wipe key={b} at={b} />)}
       {debug && <Debug />}
     </AbsoluteFill>
