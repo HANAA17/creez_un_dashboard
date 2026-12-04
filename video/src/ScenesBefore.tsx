@@ -210,12 +210,12 @@ export const S4: React.FC = () => {
 };
 
 /* ───────────── Transition : balayage turquoise ───────────── */
-export const Wipe: React.FC = () => {
+export const Wipe: React.FC<{at?: number}> = ({at = 420}) => {
   const f = useCurrentFrame();
-  if (f < 405 || f > 436) return null;
+  if (f < at - 15 || f > at + 16) return null;
   const e = Easing.inOut(Easing.cubic);
-  const cover = e(clamp((f - 406) / 14, 0, 1));
-  const uncover = e(clamp((f - 420) / 14, 0, 1));
+  const cover = e(clamp((f - (at - 14)) / 14, 0, 1));
+  const uncover = e(clamp((f - at) / 14, 0, 1));
   const sk = 170, run = 1260 + 340;
   const xb = 1260 - cover * run, xa = 1260 - uncover * run;
   const poly = (a: number, b: number) => `polygon(${b + sk}px 0, ${a + sk}px 0, ${a}px 100%, ${b}px 100%)`;

@@ -19,3 +19,11 @@ export const SC = {
   s5: [420, 540], s6: [540, 630], s7: [630, 720], s8: [720, 810],
 } as const;
 export const TOTAL = 810;
+// Version calée sur la voix off (durées de scènes ajustées à la parole) — total 837 images = 27,9 s
+const D = [78, 114, 108, 81, 93, 75, 102, 186];
+const st: number[] = []; D.reduce((a, d) => { st.push(a); return a + d; }, 0);
+export const SCV = Object.fromEntries(D.map((d, i) => ['s' + (i + 1), [st[i], st[i] + d]])) as Record<string, readonly [number, number]>;
+export const TOTAL_V = D.reduce((a, b) => a + b, 0);
+export const WIPE_V = SCV.s5[0];
+// Minutage du texte de la scène 8 (images locales) — version voix
+export const S8_V = {a: 6, fadeA: 60, b: 68, btn: 105, pulse: 118, tap: 152};

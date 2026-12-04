@@ -190,12 +190,13 @@ export const S7: React.FC = () => {
 };
 
 /* ───────────── Scène 8 : appel à l'action ───────────── */
-export const S8: React.FC = () => {
+type S8T = {a: number; fadeA: number; b: number; btn: number; pulse: number; tap: number};
+export const S8: React.FC<{t?: S8T}> = ({t = {a: 20, fadeA: 44, b: 46, btn: 40, pulse: 58, tap: 72}}) => {
   const f = useCurrentFrame();
   const letters = T.brand.split('');
-  const btn = sp(f, 40, {damping: 12, stiffness: 150}, 20);
-  const pulse = f > 58 ? 1 + 0.05 * Math.sin(f / 3) : 1;
-  const tapR = ease(f, 72, 88);
+  const btn = sp(f, t.btn, {damping: 12, stiffness: 150}, 20);
+  const pulse = f > t.pulse ? 1 + 0.05 * Math.sin(f / 3) : 1;
+  const tapR = ease(f, t.tap, t.tap + 16);
   const bar = ease(f, 14, 36);
   return (
     <AbsoluteFill>
@@ -209,8 +210,8 @@ export const S8: React.FC = () => {
       <div style={{position: 'absolute', left: CX - 220, top: 460, width: 440 * bar, height: 10, borderRadius: 5, background: C.teal, marginLeft: 220 * (1 - bar)}} />
       <Caption text={T.sub} top={510} size={64} delay={12} stagger={3} weight={700} />
       <div dir="ltr" style={{position: 'absolute', left: SAFE.left, width: CW, top: 700, textAlign: 'center', fontFamily: FONT_LAT, fontWeight: 700, fontSize: 68, color: C.teal, opacity: ease(f, 18, 30), transform: `translateY(${(1 - ease(f, 18, 30)) * 30}px)`}}>{T.handle}</div>
-      <Caption text={T.s8a} top={930} size={68} delay={20} stagger={3} fadeOutAt={44} accentWords={['13']} />
-      <Caption text={T.s8b} top={930} size={68} delay={46} stagger={3} accentWords={['تابعني']} />
+      <Caption text={T.s8a} top={930} size={68} delay={t.a} stagger={3} fadeOutAt={t.fadeA} accentWords={['13']} />
+      <Caption text={T.s8b} top={930} size={68} delay={t.b} stagger={3} accentWords={['تابعني']} />
       <div style={{position: 'absolute', left: CX - 280, top: 1400, width: 560, height: 160, borderRadius: 80, background: C.teal, boxShadow: `0 0 ${50 * pulse}px rgba(46,196,182,0.6)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22, transform: `scale(${btn * pulse})`, opacity: btn, direction: 'rtl'}}>
         <span style={{fontFamily: FONT_AR, fontWeight: 900, fontSize: 84, color: C.navy}}>{T.follow}</span>
         <svg width={64} height={64} viewBox="0 0 64 64"><circle cx={32} cy={22} r={13} fill={C.navy} /><path d="M8 58c0-14 10-22 24-22s24 8 24 22z" fill={C.navy} /></svg>
