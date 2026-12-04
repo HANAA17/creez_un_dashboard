@@ -14,15 +14,15 @@ const SlotLine: React.FC<{children: React.ReactNode; a: number; b: number; delay
 
 export const Scene6: React.FC = () => {
   const f = useCurrentFrame();
-  const logo = usePop(2, 10, 160);
-  const brand = prog(f, 8, 22, easeOut);
-  const sub = prog(f, 18, 32, easeOut);
-  const handle = usePop(28, 12, 170);
-  const btnIn = usePop(36, 11, 170);
-  const clickAt = 126;
+  const logo = usePop(0, 10, 160);
+  const brand = prog(f, 2, 14, easeOut);
+  const sub = prog(f, 8, 20, easeOut);
+  const handle = usePop(12, 12, 170);
+  const btnIn = usePop(14, 11, 170);
+  const clickAt = 40;
   const clicked = f >= clickAt;
   const pulse = clicked ? 1 : 1 + 0.035 * Math.sin(f * 0.45);
-  const mv = prog(f, 100, 124, ease);
+  const mv = prog(f, 14, 38, ease);
   const BTN = {x: 270, y: 1385, w: 540, h: 140};
   const cx = lerp(900, BTN.x + 330, mv);
   const cy = lerp(1650 - 170, BTN.y + 90, mv);
@@ -44,13 +44,13 @@ export const Scene6: React.FC = () => {
       {/* zone de légende : deux messages successifs */}
       <div style={{position: 'absolute', left: 30, width: 910, top: 800 + shift - 90, height: 160, textAlign: 'center'}}>
         <div style={{position: 'absolute', inset: 0}}>
-          <SlotLine a={18} b={60}><span style={{color: C.teal}}>13 ans</span> de contrôle de gestion.</SlotLine>
+          <SlotLine a={3} b={24}><span style={{color: C.teal}}>13 ans</span> de contrôle de gestion.</SlotLine>
         </div>
         <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          <SlotLine a={68} b={999}>Je te montre tout ici</SlotLine>
+          <SlotLine a={30} b={999}>Je te montre tout ici</SlotLine>
           <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-            <SlotLine a={68} b={999} delay={5}><span style={{color: C.teal}}>Abonne-toi</span></SlotLine>
-            <div style={{opacity: prog(f, 92, 102), transform: `translateX(${Math.sin(f * 0.4) * 8}px)`}}><Arrow size={58} /></div>
+            <SlotLine a={30} b={999} delay={5}><span style={{color: C.teal}}>Abonne-toi</span></SlotLine>
+            <div style={{opacity: prog(f, 44, 54), transform: `translateX(${Math.sin(f * 0.4) * 8}px)`}}><Arrow size={58} /></div>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ export const Scene6: React.FC = () => {
           return <div key={i} style={{position: 'absolute', left: BTN.w / 2 + Math.cos(a) * d * burst - 9, top: BTN.h / 2 + Math.sin(a) * d * burst * 0.8 - 9, width: 18, height: 18, borderRadius: 9, background: i % 2 ? C.teal : C.red, opacity: 1 - burst}} />;
         })}
       </div>
-      {f >= 100 && <Cursor x={cx} y={cy + shift - 90} scale={f >= clickAt && f < clickAt + 6 ? 0.88 : 1} />}
+      {f >= 12 && <Cursor x={cx} y={cy + shift - 90} scale={f >= clickAt && f < clickAt + 6 ? 0.88 : 1} />}
     </AbsoluteFill>
   );
 };

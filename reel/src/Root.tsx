@@ -10,17 +10,18 @@ import {Cover} from './Cover';
 import {C, FONT, Guides, Wipe} from './theme';
 
 // Découpage (30 fps) : 0-4 s | 4-8 s | 8-13 s | 13-17 s | 17-20 s | 20-24 s
-export const BOUNDS = [0, 120, 240, 360, 430, 520, 690];
+// Ordre calé sur la voix (30 fps) : chaos | temps perdu | transformation | IA | 20 applications | appel à l'action
+export const BOUNDS = [0, 108, 234, 342, 432, 504, 612];
 
 export const Reel: React.FC<{guides?: boolean}> = ({guides = false}) => (
   <AbsoluteFill style={{background: C.navy, fontFamily: FONT}}>
     <Sequence from={BOUNDS[0]} durationInFrames={BOUNDS[1] - BOUNDS[0]}><Scene1 /></Sequence>
     <Sequence from={BOUNDS[1]} durationInFrames={BOUNDS[2] - BOUNDS[1]}><Scene2 /></Sequence>
     <Sequence from={BOUNDS[2]} durationInFrames={BOUNDS[3] - BOUNDS[2]}><Scene3 /></Sequence>
-    <Sequence from={BOUNDS[3]} durationInFrames={BOUNDS[4] - BOUNDS[3]}><Scene4 /></Sequence>
-    <Sequence from={BOUNDS[4]} durationInFrames={BOUNDS[5] - BOUNDS[4]}><Scene5 /></Sequence>
+    <Sequence from={BOUNDS[3]} durationInFrames={BOUNDS[4] - BOUNDS[3]}><Scene5 /></Sequence>
+    <Sequence from={BOUNDS[4]} durationInFrames={BOUNDS[5] - BOUNDS[4]}><Scene4 /></Sequence>
     <Sequence from={BOUNDS[5]} durationInFrames={BOUNDS[6] - BOUNDS[5]}><Scene6 /></Sequence>
-    {/* transitions : balayage turquoise net avant la scène 3, balayages bleus ailleurs */}
+    {/* transitions : balayage turquoise net avant le tableau de bord, balayages bleus ailleurs */}
     <Sequence from={BOUNDS[1] - 8} durationInFrames={16}><Wipe color={C.navy3} /></Sequence>
     <Sequence from={BOUNDS[2] - 8} durationInFrames={16}><Wipe color={C.teal} /></Sequence>
     <Sequence from={BOUNDS[3] - 8} durationInFrames={16}><Wipe color={C.navy3} edge={C.teal} /></Sequence>
@@ -32,7 +33,7 @@ export const Reel: React.FC<{guides?: boolean}> = ({guides = false}) => (
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="Reel" component={Reel} durationInFrames={690} fps={30} width={1080} height={1920} defaultProps={{guides: false}} />
+    <Composition id="Reel" component={Reel} durationInFrames={612} fps={30} width={1080} height={1920} defaultProps={{guides: false}} />
     <Composition id="Cover" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{guides: false}} />
   </>
 );

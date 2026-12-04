@@ -31,7 +31,7 @@ const Kpi: React.FC<{label: string; value: string; sub?: string; subColor?: stri
 export const Scene3: React.FC = () => {
   const f = useCurrentFrame();
   // mise à jour des chiffres après le clic (image 126 → 146)
-  const u = prog(f, 80, 100, easeOut);
+  const u = prog(f, 80, 96, easeOut);
   const ca = lerp(12.4, 13.1, u);
   const marge = lerp(31.2, 32.0, u);
   const ecart = lerp(-2.1, -1.4, u);
@@ -47,7 +47,7 @@ export const Scene3: React.FC = () => {
   const click = f >= 78 && f < 86;
   const press = click ? 0.94 : 1;
   const ripple = prog(f, 78, 96, easeOut);
-  const spin = prog(f, 80, 102, ease) * 360;
+  const spin = prog(f, 80, 98, ease) * 360;
   const btnIn = usePop(48, 12, 190);
 
   // histogramme
