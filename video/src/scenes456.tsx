@@ -120,11 +120,11 @@ export const Scene5: React.FC = () => {
 };
 
 /* ================= Scene 6 : CTA ================= */
-export const Scene6: React.FC = () => {
+export const Scene6: React.FC<{dAt?: number; pressAt?: number}> = ({dAt = 58, pressAt = 78}) => {
   const frame = useCurrentFrame();
-  const a = usePop(2, 13, 110), b = usePop(20, 14, 110), c = usePop(38, 14, 110), d = usePop(58, 12, 120);
-  const press = frame >= 78 && frame < 86;
-  const pulse = 1 + (frame > 86 ? 0.04 * Math.sin((frame - 86) * 0.5) : 0);
+  const a = usePop(2, 13, 110), b = usePop(20, 14, 110), c = usePop(38, 14, 110), d = usePop(dAt, 12, 120);
+  const press = frame >= pressAt && frame < pressAt + 8;
+  const pulse = 1 + (frame > pressAt + 8 ? 0.04 * Math.sin((frame - pressAt - 8) * 0.5) : 0);
   const glow = interpolate(frame, [0, 90], [0.3, 0.6], clamp);
   return (
     <AbsoluteFill>
@@ -144,7 +144,7 @@ export const Scene6: React.FC = () => {
           <div dir="ltr" style={{fontFamily: FONT_LAT, fontWeight: 800, fontSize: 84, color: C.white}}>@hana.databi</div>
           <div style={{position: 'relative', background: C.teal, borderRadius: 44, padding: '20px 110px', transform: `scale(${(press ? 0.92 : 1) * pulse})`, boxShadow: press ? 'none' : '0 12px 0 #1b8f84'}}>
             <T size={88} color={C.navy}>تابعني</T>
-            {frame >= 78 && frame < 100 && <div style={{position: 'absolute', left: '50%', top: '50%', width: 100 + (frame - 78) * 24, height: 100 + (frame - 78) * 24, marginLeft: -(50 + (frame - 78) * 12), marginTop: -(50 + (frame - 78) * 12), borderRadius: '50%', border: `4px solid ${C.white}`, opacity: 1 - (frame - 78) / 22}} />}
+            {frame >= pressAt && frame < pressAt + 22 && <div style={{position: 'absolute', left: '50%', top: '50%', width: 100 + (frame - pressAt) * 24, height: 100 + (frame - pressAt) * 24, marginLeft: -(50 + (frame - pressAt) * 12), marginTop: -(50 + (frame - pressAt) * 12), borderRadius: '50%', border: `4px solid ${C.white}`, opacity: 1 - (frame - pressAt) / 22}} />}
           </div>
         </div>
       </SafeBox>

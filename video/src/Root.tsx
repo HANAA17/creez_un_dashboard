@@ -26,6 +26,7 @@ const useFonts = () => {
 };
 
 const BOUNDS = [120, 240, 390, 510, 600];
+const BOUNDS_VOIX = [102, 210, 339, 489, 594];
 const Wipe: React.FC<{at: number}> = ({at}) => {
   const frame = useCurrentFrame();
   const p = (frame - (at - 8)) / 16;
@@ -64,6 +65,23 @@ export const Main: React.FC<{debug?: boolean}> = ({debug}) => {
   );
 };
 
+export const MainVoix: React.FC<{debug?: boolean}> = ({debug}) => {
+  useFonts();
+  const S = (from: number, dur: number, el: React.ReactNode) => <Sequence from={from} durationInFrames={dur} layout="none">{el}</Sequence>;
+  return (
+    <AbsoluteFill style={{background: C.navy, overflow: 'hidden'}}>
+      {S(0, 102, <Scene4 />)}
+      {S(102, 108, <Scene1 />)}
+      {S(210, 129, <Scene2 />)}
+      {S(339, 150, <Scene3 />)}
+      {S(489, 105, <Scene5 />)}
+      {S(594, 156, <Scene6 dAt={100} pressAt={128} />)}
+      {BOUNDS_VOIX.map((b) => <Wipe key={b} at={b} />)}
+      {debug && <Debug />}
+    </AbsoluteFill>
+  );
+};
+
 const CoverWrap: React.FC<{debug?: boolean}> = ({debug}) => {
   useFonts();
   return <AbsoluteFill><Cover />{debug && <Debug />}</AbsoluteFill>;
@@ -72,6 +90,7 @@ const CoverWrap: React.FC<{debug?: boolean}> = ({debug}) => {
 export const Root: React.FC = () => (
   <>
     <Composition id="Main" component={Main} durationInFrames={690} fps={30} width={1080} height={1920} defaultProps={{debug: false}} />
+    <Composition id="MainVoix" component={MainVoix} durationInFrames={750} fps={30} width={1080} height={1920} defaultProps={{debug: false}} />
     <Still id="Cover" component={CoverWrap} width={1080} height={1920} defaultProps={{debug: false}} />
   </>
 );
