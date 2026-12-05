@@ -1,0 +1,10 @@
+{
+  "_aide": "Pour changer de voix : remplace voice_id (liste sur elevenlabs.io > Voices). Pour changer de modèle : model_id.",
+  "voice_id": "ugVysa6SU3kBjf7zmeSV",
+  "voice_name": "Ghalia",
+  "model_id": "eleven_v4",
+  "fallback_models": ["eleven_v3"],
+  "output_format": "mp3_44100_128",
+  "language_code": "ar",
+  "voice_settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": true, "speed": 1.0 }
+}

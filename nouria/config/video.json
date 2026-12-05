@@ -1,0 +1,16 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "leadInSec": 0.25,
+  "tailSec": 0.35,
+  "fadeFrames": 10,
+  "zoomFrom": 1.0,
+  "zoomTo": 1.1,
+  "musicVolume": 0.15,
+  "subtitleWordsPerCue": 3,
+  "signature": "نورية",
+  "targetMinSec": 45,
+  "targetMaxSec": 65,
+  "subtitleBottomPx": 430
+}

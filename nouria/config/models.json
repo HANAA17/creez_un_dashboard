@@ -1,0 +1,14 @@
+{
+  "_aide": "Noms de modèles modifiables. Si un nom est refusé par l'API, le programme liste les modèles disponibles et propose le plus proche (voir `npm run check`).",
+  "image": {
+    "model": "gemini-3.1-flash-image-preview",
+    "fallbacks": ["gemini-3-pro-image-preview", "gemini-2.5-flash-image"],
+    "aspectRatio": "9:16",
+    "imageSize": "2K",
+    "concurrency": 3
+  },
+  "text": {
+    "model": "gemini-2.5-pro",
+    "fallbacks": ["gemini-2.5-flash"]
+  }
+}

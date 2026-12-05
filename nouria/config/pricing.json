@@ -1,0 +1,8 @@
+{
+  "_aide": "Prix APPROXIMATIFS à vérifier sur les pages de tarifs officielles. Modifie-les si ton forfait est différent.",
+  "currency": "USD",
+  "elevenlabs_per_1000_chars": 0.12,
+  "gemini_image_each": { "1K": 0.067, "2K": 0.101, "4K": 0.151 },
+  "gemini_image_batch_discount": 0.5,
+  "gemini_text_per_script": 0.02
+}
