@@ -53,7 +53,7 @@ const PhenomenonName = ({ scene, name }) => {
   const sc = interpolate(k, [0, 14], [0.85, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
   const glow = 0.55 + 0.25 * Math.sin(k / 9);
   return (
-    <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center', paddingTop: 400, background: `linear-gradient(to bottom, rgba(0,0,0,${0.45 * op}) 0%, rgba(0,0,0,${0.45 * op}) 45%, rgba(0,0,0,0) 70%)` }}>
+    <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center', paddingTop: 290, background: `linear-gradient(to bottom, rgba(0,0,0,${0.45 * op}) 0%, rgba(0,0,0,${0.45 * op}) 45%, rgba(0,0,0,0) 70%)` }}>
       <div dir="ltr" style={{
         width: 940, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 132, lineHeight: 1.08, color: '#fff',
         opacity: op, transform: `scale(${sc})`,

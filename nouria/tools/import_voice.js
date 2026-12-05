@@ -14,7 +14,7 @@ for (const [i, s] of Object.entries(m.scenes)) {
   if (s.url && !fs.existsSync(mp3)) execFileSync('curl', ['-sf', '-m', '90', '-o', mp3, s.url]);
   writeJSON(path.join(sp.audio, sceneName(+i) + '.align.json'), {
     placeholder: false, source: 'elevenlabs-connector', duration: audioDuration(mp3),
-    words: s.words.map(([w, a, b]) => ({ w, s: a, e: b })),
+    words: s.words.map(([w, a, b]) => ({ w: w.replace(/[\u064B-\u0652]/g, ''), s: a, e: b })), // sous-titres sans voyelles
   });
   console.log(`scène ${i} : ${audioDuration(mp3).toFixed(2)} s, ${s.words.length} mots`);
 }
