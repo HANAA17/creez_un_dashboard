@@ -116,3 +116,10 @@ portrait de référence, réutilisé ensuite comme image de référence.
 - Musique : `test_piano.mp3` est un piano **synthétisé par ce projet** (aucun droit, mais très basique) — remplace-la.
 - Les phénomènes psychologiques doivent être vérifiés : chaque script contient `phenomenon.reference` ; vérifie la source avant de publier.
 - Indique dans tes publications que la voix et les images sont générées par IA si la plateforme l'exige.
+
+## 8. Voix/images générées dans l'interface ElevenLabs (sans clé API)
+
+Si tu génères les voix ou images dans l'interface web d'ElevenLabs (ou via un connecteur), tu peux les importer sans API :
+- images : enregistre-les sous `stories/<slug>/images/scene_00.png` … `scene_09.png` ;
+- voix : `node tools/import_voice.js manifest.json` (voir l'en-tête du fichier pour le format : URL du MP3 + mots horodatés).
+Ensuite `npm run make -- --story <slug>` ne regénère rien et monte directement la vidéo.

@@ -29,7 +29,7 @@ function plan(story, { voiceScenes, imageScenes, force }) {
   const { sp, script } = story;
   const vs = voiceScenes.filter((i) => force || !fs.existsSync(voiceFiles(sp, i).mp3));
   const is = imageScenes.filter((i) => force || !fs.existsSync(imgFile(sp, i)));
-  const pt = (phImg || !imageScenes.length) ? 0 : portraitIds(script).filter((id) => force || !fs.existsSync(portraitFile(sp, id))).length;
+  const pt = (phImg || !is.length) ? 0 : portraitIds(script).filter((id) => force || !fs.existsSync(portraitFile(sp, id))).length;
   const est = estimate(script, { voiceScenes: phVoice ? [] : vs, imageScenes: phImg ? [] : is, portraits: pt, batch: a.batch });
   return { vs, is, pt, est };
 }

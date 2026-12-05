@@ -144,6 +144,10 @@ export async function makeImages(story, scenes, { placeholder, force, batch }) {
     return;
   }
 
+  const todo = scenes.filter((i) => force || !fs.existsSync(imgFile(sp, i)));
+  scenes.filter((i) => !todo.includes(i)).forEach((i) => console.log(`  scène ${i} : image existante`));
+  if (!todo.length) return;
+
   // 1) portraits de référence des personnages récurrents
   for (const id of portraitIds(script)) {
     const f = portraitFile(sp, id);
@@ -154,9 +158,6 @@ export async function makeImages(story, scenes, { placeholder, force, batch }) {
     await save(await generateOne(prompt, []), f); console.log('ok');
   }
 
-  const todo = scenes.filter((i) => force || !fs.existsSync(imgFile(sp, i)));
-  scenes.filter((i) => !todo.includes(i)).forEach((i) => console.log(`  scène ${i} : image existante`));
-  if (!todo.length) return;
 
   if (batch) return makeImagesBatch(story, todo);
 
