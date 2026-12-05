@@ -55,12 +55,21 @@ async function elevenLabs(narration, voice) {
   throw lastErr;
 }
 
+// Texte envoyé à la voix : tts_text (si présent) sinon narration, + dictionnaire config/pronunciation.json.
+// Les sous-titres gardent toujours l'écriture normale de "narration".
+export function ttsText(scene) {
+  let t = scene.tts_text || scene.narration;
+  const f = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'config', 'pronunciation.json');
+  if (fs.existsSync(f)) for (const [from, to] of Object.entries(JSON.parse(fs.readFileSync(f, 'utf8')).replace || {})) t = t.split(from).join(to);
+  return t;
+}
+
 export async function makeVoice(story, i, { placeholder, force }) {
   const { sp, script } = story;
   const f = voiceFiles(sp, i);
   fs.mkdirSync(sp.audio, { recursive: true });
   if (!force && fs.existsSync(f.mp3) && fs.existsSync(f.align)) return 'existant';
-  const narration = script.scenes[i].narration;
+  const narration = ttsText(script.scenes[i]);
   let words, tag = 'ElevenLabs';
   if (placeholder) { words = placeholderVoice(narration, f.mp3); tag = 'placeholder'; }
   else {

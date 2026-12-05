@@ -36,16 +36,18 @@ export function buildTimeline(story) {
   const v = cfg('video');
   const { script, sp } = story;
   const fps = v.fps;
+  const speed = script.voice_speed ?? v.voiceSpeed ?? 1; // accélère la voix sans changer la hauteur (ffmpeg atempo)
   let start = 0;
   const scenes = script.scenes.map((s, i) => {
     const vf = voiceFiles(sp, i);
     if (!fs.existsSync(vf.mp3) || !fs.existsSync(imgFile(sp, i))) die(`Scène ${i} : voix ou image manquante. Lance d'abord « npm run make -- --story ${story.slug} ».`);
-    const al = readJSON(vf.align);
+    const al0 = readJSON(vf.align);
+    const al = { duration: al0.duration / speed, words: al0.words.map((w) => ({ ...w, s: w.s / speed, e: w.e / speed })) };
     const leadFrames = Math.round(v.leadInSec * fps);
     const durFrames = Math.ceil((v.leadInSec + al.duration + v.tailSec) * fps);
     const sc = {
       i, image: `images/${sceneName(i)}.png`, audio: `audio/${sceneName(i)}.mp3`,
-      startFrame: start, durFrames, leadFrames, seconds: al.duration,
+      startFrame: start, durFrames, leadFrames, seconds: al.duration, speed,
       cues: buildCues(al.words, v.subtitleWordsPerCue, fps, v.leadInSec), nameFrom: null,
     };
     if (s.kind === 'explain') { // le nom anglais apparaît au moment où il est prononcé
@@ -67,7 +69,9 @@ function preparePublic(story, tl, music) {
   for (const d of ['images', 'audio', 'fonts']) fs.mkdirSync(path.join(pub, d), { recursive: true });
   for (const s of tl.scenes) {
     fs.copyFileSync(path.join(story.sp.dir, s.image), path.join(pub, s.image));
-    fs.copyFileSync(path.join(story.sp.dir, s.audio), path.join(pub, s.audio));
+    const src = path.join(story.sp.dir, s.audio), dst = path.join(pub, s.audio);
+    if (s.speed && s.speed !== 1) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-filter:a', `atempo=${s.speed}`, '-b:a', '192k', dst]);
+    else fs.copyFileSync(src, dst);
   }
   const ff = p('node_modules', '@fontsource', 'cairo', 'files');
   fs.copyFileSync(path.join(ff, 'cairo-arabic-700-normal.woff2'), path.join(pub, 'fonts', 'cairo-arabic-700.woff2'));

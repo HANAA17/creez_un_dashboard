@@ -1,0 +1,4 @@
+{
+  "_aide": "Remplacements appliqués UNIQUEMENT au texte envoyé à la voix (pas aux sous-titres). Ex. {\"كريم\": \"كَريم\"}. Après modification, refais les voix concernées avec `npm run redo`.",
+  "replace": {}
+}

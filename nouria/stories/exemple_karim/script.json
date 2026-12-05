@@ -44,84 +44,152 @@
       "kind": "hook",
       "narration": "واش عمرك قارنتي راسك بشي حد فالإنستغرام، وحسيتي براسك ناقص؟",
       "fr": "Est-ce que tu t'es déjà comparée à quelqu'un sur Instagram, et sentie en dessous ?",
-      "characters": ["nouria"],
+      "characters": [
+        "nouria"
+      ],
       "image_prompt": "Nouria stands centered in a quiet medina alley at night, facing the viewer with a thoughtful, questioning expression and one raised eyebrow. Her blue glowing head lights the nearby walls and arches. A single golden lantern hangs on the wall beside her. Fine-line carved archways and old walls recede behind her."
     },
     {
       "kind": "story",
       "narration": "يوسف، كل ليلة قبل ما ينعس، كيدوز ساعة كيشوف الستوريات ديال صاحبو كريم.",
       "fr": "Youssef, chaque soir avant de s'endormir, passe une heure à regarder les stories de son ami Karim.",
-      "characters": ["youssef"],
+      "characters": [
+        "youssef"
+      ],
       "image_prompt": "Night. Youssef lies on his back in a small, simple bedroom, holding a phone above his face. The phone screen is a warm golden glowing rectangle (blank, no icons) that lights his tired face. Thin-line drawing of a narrow bed, a small shelf and a window with the moon outside."
     },
     {
       "kind": "story",
       "narration": "كريم فدبي... كريم فطوموبيل جديدة... كريم ديما ضاحك.",
       "fr": "Karim à Dubaï... Karim dans une voiture neuve... Karim toujours en train de rire.",
-      "characters": ["karim"],
+      "characters": [
+        "karim"
+      ],
       "image_prompt": "Vertical triptych of three framed vignettes in fine line art, like phone stories floating in the dark: top, Karim on a luxury rooftop terrace with a glittering modern skyline; middle, Karim leaning on a sleek new car on a Casablanca boulevard; bottom, Karim laughing in a stylish cafe. Each vignette is edged with warm golden glow, and the lower third stays dark."
     },
     {
       "kind": "story",
       "narration": "ويوسف كيشوف بيتو الصغيرة وكيقول: علاش أنا ما وصلت لوالو؟",
       "fr": "Et Youssef regarde sa petite chambre et se dit : pourquoi, moi, je n'ai rien atteint ?",
-      "characters": ["youssef"],
+      "characters": [
+        "youssef"
+      ],
       "image_prompt": "Youssef sits on the edge of his bed in a small modest room, holding his glowing phone down in his lap and looking up at the bare walls with a heavy, discouraged expression. His phone lights his hands in warm gold. A tiny window shows a distant moon. Fine-line details: a worn rug, a single chair, a few books."
     },
     {
       "kind": "story",
       "narration": "واحد النهار، تلاقاو صدفة فالقهوة. يوسف قال ليه: ماشاء الله عليك، عايش حياتك!",
       "fr": "Un jour, ils se croisent par hasard au café. Youssef lui dit : Machallah, tu vis ta vie, toi !",
-      "characters": ["youssef", "karim"],
+      "characters": [
+        "youssef",
+        "karim"
+      ],
       "image_prompt": "A traditional Moroccan cafe at night. Youssef and Karim meet by chance at a small table, Youssef smiling and gesturing warmly toward Karim in admiration, Karim listening with a polite smile. Two glasses of mint tea glow in golden light on the table. Fine-line arches, hanging lanterns and tiled walls behind them."
     },
     {
       "kind": "story",
       "narration": "كريم سكت شوية... ومن بعد قال: الطوموبيل بالكريدي، والخدمة كنكرهها، وشهور هادي ما كنعسش مزيان.",
       "fr": "Karim se tait un moment... puis dit : la voiture, c'est à crédit, je déteste mon travail, et depuis des mois je ne dors pas bien.",
-      "characters": ["youssef", "karim"],
+      "characters": [
+        "youssef",
+        "karim"
+      ],
       "image_prompt": "Close two-shot in the cafe. Karim looks down at his glass of tea with heavy shoulders and a tired, honest expression, his hands wrapped around the glass. Youssef sits across from him, surprised and still. Through the window behind them, the outline of a parked car under a streetlamp. Warm golden glow from the tea glasses and a lantern."
     },
     {
       "kind": "story",
       "narration": "وأنا... كنحسدك حيت والديك حداك، وعندك الوقت باش تعيش.",
       "fr": "Et moi... je t'envie parce que tes parents sont près de toi, et que tu as le temps de vivre.",
-      "characters": ["youssef", "karim"],
+      "characters": [
+        "youssef",
+        "karim"
+      ],
       "image_prompt": "Same cafe, a quiet emotional moment. Karim looks at Youssef with a sad, sincere smile and an open hand on the table. Youssef listens, moved, eyes wide. A large golden moon is visible through the window. Two glasses of mint tea glow warmly. The lower third remains dark and empty."
     },
     {
       "kind": "story",
       "narration": "يوسف رجع لدارو، شاف مو كتوجد العشا، وباه كيضحك مع خوه الصغير... وأول مرة، حس بلي عندو بزاف.",
       "fr": "Youssef rentre chez lui, voit sa mère préparer le dîner, son père rire avec son petit frère... et pour la première fois, il sent qu'il a beaucoup.",
-      "characters": ["youssef", "mother", "father", "little_brother"],
+      "characters": [
+        "youssef",
+        "mother",
+        "father",
+        "little_brother"
+      ],
       "image_prompt": "Evening in a warm family apartment. Youssef stands in the doorway, still wearing his hoodie, gazing at his family with a soft, quietly amazed smile. In the kitchen, his mother cooks with golden steam rising from a pot. On a sofa, his father laughs with his little brother. Warm golden light fills the room from a hanging lamp and a window. Fine-line details of cushions and a small table with tea."
     },
     {
       "kind": "explain",
       "narration": "هادشي عندو سمية فعلم النفس... Upward Social Comparison. كنقارنو راسنا غير باللي كيبانو لينا فوق... وكننساو بلي كنشوفو غير الواجهة ديالهم. ما تقارنش الكواليس ديالك مع الواجهة ديال الناس... اللي عندك، كاين شي حد كيتمناه.",
       "fr": "Ça a un nom en psychologie... Upward Social Comparison. On se compare seulement à ce qui nous paraît supérieur... et on oublie qu'on ne voit que leur vitrine. Ne compare pas tes coulisses à la vitrine des autres... ce que tu as, quelqu'un le rêve.",
-      "characters": ["nouria"],
+      "characters": [
+        "nouria"
+      ],
       "image_prompt": "Nouria stands in the upper half of the frame against an almost empty black background, one open palm raised in a gentle explaining gesture and a kind, wise expression. Her blue glowing head is the main light. A single golden lantern floats softly in the distance. The middle of the frame below her is calm and dark with plenty of negative space."
     },
     {
       "kind": "outro",
       "narration": "تبع نورية، باش تسمع حكاية جديدة.",
       "fr": "Suis Nouria pour entendre une nouvelle histoire.",
-      "characters": ["nouria"],
+      "characters": [
+        "nouria"
+      ],
       "image_prompt": "Nouria stands on a medina rooftop at night, turned toward the viewer and waving goodbye with a warm small smile. Behind her, fine-line rooftops, minarets and satellite dishes under a golden full moon. Golden lanterns glow along the roof edge. Her blue head lights her hand and the rooftop."
     }
   ],
   "words_to_check": [
-    { "word": "كنحسدك", "note": "En darija « نحسد » peut évoquer l'envie malveillante / le mauvais œil. Ici le sens est « je t'envie / je voudrais être à ta place ». Alternative plus douce à tester : « كنغير منك » ou « كنتمنى نكون بحالك »." },
-    { "word": "ما كنعسش مزيان", "note": "« Je ne dors pas bien » : tournure correcte, mais vérifier que la voix prononce bien « كنعسش » (kan3ssch) et pas « كنعسّش »." },
-    { "word": "طوموبيل", "note": "Prononciation « tomobil » : la voix peut lire « سيارة » à l'arabe classique ; vérifier à l'écoute." },
-    { "word": "الكريدي", "note": "« Crédit » prononcé à la française (« krédi ») : à valider à l'écoute." },
-    { "word": "فالإنستغرام / الستوريات", "note": "Mots d'emprunt : risque de prononciation anglaise ou arabisée. Écrire « فالإنستاغرام » ou « فانستا » si besoin." },
-    { "word": "مو / باه / خوه", "note": "Registre familier (sa mère / son père / son frère) : vérifier que la voix les prononce « mou / bah / khouh »." },
-    { "word": "Upward Social Comparison", "note": "Passage anglais au milieu du darija : vérifier que la voix passe à l'anglais proprement et revient au darija sans accent exagéré." },
-    { "word": "تلاقاو صدفة", "note": "« Se croiser par hasard » : très courant, mais « تلاقاو » vs « تقابلو » à confirmer selon ta région." },
-    { "word": "هادشي عندو سمية", "note": "Formule imposée par le cahier des charges. Correcte en darija (« ça a un nom »)." }
+    {
+      "word": "كنحسدك",
+      "note": "En darija « نحسد » peut évoquer l'envie malveillante / le mauvais œil. Ici le sens est « je t'envie / je voudrais être à ta place ». Alternative plus douce à tester : « كنغير منك » ou « كنتمنى نكون بحالك »."
+    },
+    {
+      "word": "ما كنعسش مزيان",
+      "note": "« Je ne dors pas bien » : tournure correcte, mais vérifier que la voix prononce bien « كنعسش » (kan3ssch) et pas « كنعسّش »."
+    },
+    {
+      "word": "طوموبيل",
+      "note": "Prononciation « tomobil » : la voix peut lire « سيارة » à l'arabe classique ; vérifier à l'écoute."
+    },
+    {
+      "word": "الكريدي",
+      "note": "« Crédit » prononcé à la française (« krédi ») : à valider à l'écoute."
+    },
+    {
+      "word": "فالإنستغرام / الستوريات",
+      "note": "Mots d'emprunt : risque de prononciation anglaise ou arabisée. Écrire « فالإنستاغرام » ou « فانستا » si besoin."
+    },
+    {
+      "word": "مو / باه / خوه",
+      "note": "Registre familier (sa mère / son père / son frère) : vérifier que la voix les prononce « mou / bah / khouh »."
+    },
+    {
+      "word": "Upward Social Comparison",
+      "note": "Passage anglais au milieu du darija : vérifier que la voix passe à l'anglais proprement et revient au darija sans accent exagéré."
+    },
+    {
+      "word": "تلاقاو صدفة",
+      "note": "« Se croiser par hasard » : très courant, mais « تلاقاو » vs « تقابلو » à confirmer selon ta région."
+    },
+    {
+      "word": "هادشي عندو سمية",
+      "note": "Formule imposée par le cahier des charges. Correcte en darija (« ça a un nom »)."
+    }
   ],
   "caption": "واش كتقارن راسك مع الناس فالإنستغرام؟ 🔵 تذكر: كنشوفو غير الواجهة، ماشي الكواليس. شارك هاد الحكاية مع شي حد محتاج يسمعها. 💙",
-  "hashtags": ["#نورية", "#حكايات_نورية", "#علم_النفس", "#دارجة", "#المغرب", "#تطوير_الذات", "#psychologie", "#maroc", "#developpementpersonnel", "#comparaisonsociale", "#psychology", "#UpwardSocialComparison", "#storytime"]
+  "hashtags": [
+    "#نورية",
+    "#حكايات_نورية",
+    "#علم_النفس",
+    "#دارجة",
+    "#المغرب",
+    "#تطوير_الذات",
+    "#psychologie",
+    "#maroc",
+    "#developpementpersonnel",
+    "#comparaisonsociale",
+    "#psychology",
+    "#UpwardSocialComparison",
+    "#storytime"
+  ],
+  "voice_speed": 1.14
 }
