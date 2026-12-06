@@ -1,0 +1,149 @@
+{
+  "title": "إيمان والعرس — الضوء اللي ما كاينش",
+  "slug": "imane",
+  "status": "validated",
+  "theme": "نظرة الناس",
+  "phenomenon": {
+    "name": "Spotlight Effect",
+    "name_ar_hint": "تأثير الأضواء الكاشفة",
+    "definition_fr": "Tendance à surestimer à quel point les autres nous remarquent et jugent notre apparence ou nos actes. En réalité, chacun est surtout occupé de lui-même.",
+    "reference": "Thomas Gilovich, Victoria Husted Medvec & Kenneth Savitsky, « The Spotlight Effect in Social Judgment », Journal of Personality and Social Psychology, 2000.",
+    "reference_confidence": "Gilovich, Medvec & Savitsky 2000 : certain (étude du T-shirt embarrassant). À re-vérifier avant toute citation publique.",
+    "why_story_fits": "Imane croit que toute la famille va parler de sa vidéo ; au mariage, personne ne remarque rien. Elle surestimait l'attention des autres."
+  },
+  "characters": [
+    {
+      "id": "imane",
+      "name": "Imane",
+      "description": "Imane: a young Moroccan woman about 23 with long dark hair tied in a low bun, a simple long-sleeved top and a kitchen apron."
+    }
+  ],
+  "cover_scene": 6,
+  "scenes": [
+    {
+      "kind": "hook",
+      "narration": "واش عمرك بغيتي دير شي حاجة... وحبسك غير: شنو غادي يقولو الناس؟",
+      "fr": "Tu as déjà voulu faire quelque chose... et ce qui t'a retenue, c'est : que vont dire les gens ?",
+      "characters": [
+        "nouria"
+      ],
+      "image_prompt": "Nouria stands in the center with a thoughtful, hesitant expression, one hand on her chest, surrounded by faint grey line-art silhouettes whispering."
+    },
+    {
+      "kind": "story",
+      "narration": "إيمان كتطيب مزيان بزاف... وعندها حلم: تحل صفحة ديال الطبخ.",
+      "fr": "Imane cuisine très bien... et elle a un rêve : ouvrir une page de cuisine.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Imane cooks happily in a modest Moroccan kitchen at night, a smartphone on a tripod glowing gold."
+    },
+    {
+      "kind": "story",
+      "narration": "ولكن كل مرة كتصور فيديو، كتمسحو. خالتي غادي تضحك عليا... وصحاباتي غادي يقولو باغا تولي مشهورة.",
+      "fr": "Mais chaque fois qu'elle filme une vidéo, elle l'efface. Ma tante va se moquer de moi... et mes amies vont dire : elle veut devenir célèbre.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Close-up of Imane at her kitchen table, thumb about to delete a video, grey silhouettes of an aunt and friends floating behind her."
+    },
+    {
+      "kind": "story",
+      "narration": "عام كامل وهي كتسنى الوقت المناسب.",
+      "fr": "Un an entier à attendre le bon moment.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Imane sits alone by a window, blank calendar pages flying away like leaves."
+    },
+    {
+      "kind": "story",
+      "narration": "واحد الليلة، غمضات عينيها... ونشرات أول فيديو. وما نعساتش طول الليل.",
+      "fr": "Un soir, elle ferme les yeux... et publie sa première vidéo. Et elle ne dort pas de la nuit.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Imane lies awake in bed at 3 a.m., her phone glowing gold on her chest."
+    },
+    {
+      "kind": "story",
+      "narration": "فالصباح مشات لعرس بنت عمها، وقلبها كيضرب: دابا العائلة كاملة غادي تهضر عليا.",
+      "tts_text": "فالصباح مشات لعرس بنت عمها، وقَلْبْهَا كيضرب: دابا العائلة كاملة غادي تهضر عليا.",
+      "fr": "Le matin, elle va au mariage de sa cousine, le cœur battant : maintenant toute la famille va parler de moi.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Imane stands tense at the entrance of a Moroccan wedding hall, clutching her handbag."
+    },
+    {
+      "kind": "story",
+      "narration": "ولكن... حتى واحد ما قال والو. خالتها كانت مشغولة بالقفطان ديالها، وصحاباتها غير كيصورو راسهم.",
+      "fr": "Mais... personne n'a rien dit. Sa tante était occupée par son caftan, et ses amies ne faisaient que se prendre en selfie.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Inside the wedding hall: an aunt admires herself in a mirror, two young women take selfies, Imane in the middle, surprised and relieved."
+    },
+    {
+      "kind": "story",
+      "narration": "فهمات إيمان بلي الناس مشغولين براسهم كثر من اللي كانت كتظن... ورجعات لدارها، وصورات الفيديو الثاني.",
+      "fr": "Imane a compris que les gens sont plus occupés d'eux-mêmes qu'elle ne le croyait... elle est rentrée chez elle et a filmé la deuxième vidéo.",
+      "characters": [
+        "imane"
+      ],
+      "image_prompt": "Imane smiles confidently at a phone on a tripod, presenting a tagine in a golden kitchen."
+    },
+    {
+      "kind": "explain",
+      "narration": "هادشي عندو سمية فعلم النفس... Spotlight Effect. كنحسبو بلي الناس كيشوفو كل حاجة كنديروها... والحقيقة هي بلي كل واحد شايف غير راسو. ما تخليش \"شنو غادي يقولو الناس\" تسرق منك الحلم ديالك... حيت الناس، أصلا، ما كيقولو والو.",
+      "fr": "Ça a un nom en psychologie... Spotlight Effect. On croit que les gens voient tout ce qu'on fait... la vérité, c'est que chacun ne voit que lui-même. Ne laisse pas « que diront les gens » te voler ton rêve... car les gens, au fond, ne disent rien.",
+      "characters": [
+        "nouria"
+      ],
+      "image_prompt": "Nouria stands on a small stage under a golden spotlight while the crowd looks at their own phones."
+    },
+    {
+      "kind": "outro",
+      "narration": "تبع نورية، باش تسمع حكاية جديدة.",
+      "fr": "Suis Nouria pour entendre une nouvelle histoire.",
+      "characters": [
+        "nouria"
+      ],
+      "image_prompt": "Nouria sits on a medina rooftop at night with mint tea, waving goodbye."
+    }
+  ],
+  "words_to_check": [
+    {
+      "word": "وقَلْبْهَا",
+      "note": "Version avec voyelles courtes choisie pour la prononciation (« qalbha »). Le sous-titre est affiché sans voyelles."
+    },
+    {
+      "word": "العائلة كاملة",
+      "note": "Variante retenue : « العائلة كاملة ». Une autre variante testée était « الكل » (plus darija)."
+    },
+    {
+      "word": "باغا تولي مشهورة",
+      "note": "Variante retenue pour la scène 2 (au lieu de « شافت راسها »)."
+    },
+    {
+      "word": "Spotlight Effect",
+      "note": "Vérifier la prononciation anglaise au milieu du darija."
+    }
+  ],
+  "caption": "واش عمرك وقفتي على شي حلم حيت خايفة من كلام الناس؟ 🔦 الحقيقة: الناس مشغولين براسهم أكثر ما كنظنو. شارك هاد الحكاية مع شي حد محتاج يسمعها. 💙",
+  "hashtags": [
+    "#نورية",
+    "#حكايات_نورية",
+    "#علم_النفس",
+    "#دارجة",
+    "#المغرب",
+    "#تطوير_الذات",
+    "#psychologie",
+    "#maroc",
+    "#developpementpersonnel",
+    "#spotlighteffect",
+    "#psychology",
+    "#storytime"
+  ],
+  "voice_speed": 1.15
+}
