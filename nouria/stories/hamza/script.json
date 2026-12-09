@@ -1,0 +1,156 @@
+{
+  "title": "حمزة والتيليفون — الفرحة اللي كتبدا ديما من بعد",
+  "slug": "hamza",
+  "status": "validated",
+  "theme": "الشراء والفرحة",
+  "phenomenon": {
+    "name": "Hedonic Adaptation",
+    "name_ar_hint": "التكيف اللذّي",
+    "definition_fr": "Tendance à revenir assez vite à un niveau de bonheur de base après un événement positif (achat, promotion, nouveauté) ou négatif : on s'habitue, et la joie initiale s'estompe.",
+    "reference": "Brickman & Campbell, « Hedonic relativism and planning the good society », 1971 ; Brickman, Coates & Janoff-Bulman, « Lottery winners and accident victims: Is happiness relative? », Journal of Personality and Social Psychology, 1978.",
+    "reference_confidence": "Brickman & Campbell 1971 et Brickman et al. 1978 : références réelles, titres/années à re-vérifier avant toute citation publique. Attention : l'étude de 1978 (gagnants de loterie) est petite et a été nuancée par des travaux ultérieurs ; l'adaptation hédonique est un phénomène bien établi mais pas total ni identique pour tous les événements.",
+    "why_story_fits": "Hamza croit que le téléphone va changer sa vie ; deux semaines après l'achat, il est redevenu banal et il désire déjà le modèle suivant. La joie était dans l'attente, pas dans l'objet."
+  },
+  "characters": [
+    {
+      "id": "hamza",
+      "name": "Hamza",
+      "description": "Hamza: a young Moroccan man about 26, short dark hair, light stubble, wearing a dark denim jacket over a plain white t-shirt."
+    }
+  ],
+  "cover_scene": 4,
+  "scenes": [
+    {
+      "kind": "hook",
+      "narration": "واش عمرك شريتي شي حاجة بزاف بغيتيها... ومن بعد سيمانة، نسيتي حتى علاش فرحتي بيها؟",
+      "fr": "Tu as déjà acheté quelque chose dont tu avais très envie... et une semaine plus tard, tu as oublié pourquoi tu étais si contente ?",
+      "characters": [
+        "nouria"
+      ],
+      "image_prompt": "Nouria stands in a dark medina alley in front of a softly lit shop window, hand on chin, thoughtful."
+    },
+    {
+      "kind": "story",
+      "narration": "حمزة، كل نهار كيدوز قدام واحد المحل، وكيشوف واحد التيليفون جديد فالفيترينة.",
+      "fr": "Hamza, chaque jour, passe devant une boutique et regarde un nouveau téléphone en vitrine.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza stands in front of a shop window at night, looking at a glowing phone on display."
+    },
+    {
+      "kind": "story",
+      "narration": "وكيقول لراسو: إلا شريت هادا، حياتي كاملة غادي تبدل.",
+      "fr": "Et il se dit : si j'achète celui-là, toute ma vie va changer.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza lies in bed smiling, a golden phone floating above him in a trail of sparkles."
+    },
+    {
+      "kind": "story",
+      "narration": "بقا شهور وهو كيجمع فالفلوس... وزاد خذا الباقي بالكريدي.",
+      "fr": "Pendant des mois il économise... et il prend le reste à crédit.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza counts banknotes and coins at a wooden table under a single lamp."
+    },
+    {
+      "kind": "story",
+      "narration": "النهار اللي شراه، ما بغاش يطلقو من يدو. كيصور كلشي، وكيوريه لكلشي.",
+      "fr": "Le jour où il l'achète, il ne le lâche plus. Il filme tout, il le montre à tout le monde.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza takes a happy selfie with two friends in a medina alley, the phone glowing gold."
+    },
+    {
+      "kind": "story",
+      "narration": "ولكن من بعد جوج سيمانات... التيليفون ولا عادي. وحتى واحد ما بقا كيسولو عليه.",
+      "fr": "Mais deux semaines plus tard... le téléphone est devenu ordinaire. Et plus personne ne lui en parle.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza sits bored on a sofa, chin in hand, the phone lying dark on the coffee table."
+    },
+    {
+      "kind": "story",
+      "narration": "وواحد الصباح، شاف إشهار ديال موديل جديد... وحس بنفس الإحساس: هادا هو اللي غادي يفرحني.",
+      "fr": "Un matin, il voit la pub d'un nouveau modèle... et ressent la même chose : c'est celui-là qui va me rendre heureux.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza looks up at a glowing phone billboard on a medina building."
+    },
+    {
+      "kind": "story",
+      "narration": "وفهم حمزة بلي الفرحة ما كانتش فالتيليفون... كانت فالوقت اللي كان كيحلم بيه فيه.",
+      "fr": "Et Hamza comprend que la joie n'était pas dans le téléphone... elle était dans le temps où il en rêvait.",
+      "characters": [
+        "hamza"
+      ],
+      "image_prompt": "Hamza sits peacefully on a rooftop bench under a crescent moon, smiling softly."
+    },
+    {
+      "kind": "explain",
+      "narration": "هادشي عندو سمية فعلم النفس... Hedonic Adaptation. كنتعودو بزربة على أي حاجة جديدة، وكنرجعو لنفس الإحساس اللي كنا فيه قبل. ماشي غلط تشري اللي بغيتي... ولكن عرف بلي كل حاجة جديدة، غادي ترجع عادية. الفرحة ما كتتشراش... كتتعاش.",
+      "fr": "Ça a un nom en psychologie... Hedonic Adaptation. On s'habitue très vite à tout ce qui est nouveau, et on retrouve le même niveau de bien-être qu'avant. Ce n'est pas mal d'acheter ce que tu veux... mais sache que tout ce qui est nouveau redeviendra ordinaire. La joie ne s'achète pas... elle se vit.",
+      "characters": [
+        "nouria"
+      ],
+      "image_prompt": "Nouria stands with a phone, watch, sneakers and car key orbiting her in golden outline."
+    },
+    {
+      "kind": "outro",
+      "narration": "تبع نورية، باش تسمع حكاية جديدة.",
+      "fr": "Suis Nouria pour entendre une nouvelle histoire.",
+      "characters": [
+        "nouria"
+      ],
+      "image_prompt": "Nouria sits on a medina rooftop at night with mint tea, waving goodbye."
+    }
+  ],
+  "words_to_check": [
+    {
+      "word": "حمزة",
+      "note": "Prénom : vérifier la prononciation « Hamza » à l'écoute."
+    },
+    {
+      "word": "التيليفون / الفيترينة / الكريدي",
+      "note": "Mots d'emprunt : vérifier « téléfone », « vitrina », « krédi » à l'écoute."
+    },
+    {
+      "word": "بزربة",
+      "note": "Darija pour « très vite / à toute allure » : correct ; vérifier la prononciation."
+    },
+    {
+      "word": "الفرحة ما كتتشراش... كتتعاش",
+      "note": "Jeu de mots final : « ne s'achète pas / se vit ». Vérifier que la voix marque la pause."
+    },
+    {
+      "word": "Hedonic Adaptation",
+      "note": "Passage anglais au milieu du darija : vérifier la prononciation."
+    },
+    {
+      "word": "Hedonic Adaptation (nuance)",
+      "note": "Le phénomène est établi, mais l'adaptation n'est ni totale ni identique pour tous les événements : la formule « غادي ترجع عادية » est une simplification pédagogique."
+    }
+  ],
+  "caption": "واش عمرك شريتي شي حاجة بزاف بغيتيها... وبعد سيمانة ولات عادية؟ 📱 هادشي سميتو Hedonic Adaptation. الفرحة ما كتتشراش... كتتعاش. 💙 شارك هاد الحكاية مع شي حد كيجري على الجديد.",
+  "hashtags": [
+    "#نورية",
+    "#حكايات_نورية",
+    "#علم_النفس",
+    "#دارجة",
+    "#المغرب",
+    "#تطوير_الذات",
+    "#psychologie",
+    "#maroc",
+    "#developpementpersonnel",
+    "#HedonicAdaptation",
+    "#psychology",
+    "#storytime"
+  ],
+  "voice_speed": 1.15
+}

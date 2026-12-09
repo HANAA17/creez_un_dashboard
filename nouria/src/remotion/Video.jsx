@@ -52,10 +52,11 @@ const PhenomenonName = ({ scene, name }) => {
   const op = interpolate(k, [0, 8], [0, 1], clamp);
   const sc = interpolate(k, [0, 14], [0.85, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
   const glow = 0.55 + 0.25 * Math.sin(k / 9);
+  const fs = name.length <= 20 ? Math.min(132, Math.floor(940 / (name.length * 0.58))) : 132; // nom court : une seule ligne, sans toucher Nouria
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center', paddingTop: 290, background: `linear-gradient(to bottom, rgba(0,0,0,${0.45 * op}) 0%, rgba(0,0,0,${0.45 * op}) 45%, rgba(0,0,0,0) 70%)` }}>
       <div dir="ltr" style={{
-        width: 940, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 132, lineHeight: 1.08, color: '#fff',
+        width: 940, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: fs, lineHeight: 1.08, color: '#fff',
         opacity: op, transform: `scale(${sc})`,
         textShadow: `0 0 ${30 * glow}px rgba(255,190,90,${glow}), 0 0 70px rgba(255,190,90,0.35), 0 6px 18px #000`,
       }}>{name}</div>
