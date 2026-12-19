@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-navy-50: #f3f6fb; --color-navy-100: #e3e9f4; --color-navy-300: #8fa3c8; --color-navy-500: #34508a;
+  --color-navy-700: #14284d; --color-navy-800: #0f1f3d; --color-navy-900: #0a1630; --color-navy-950: #060e20;
+  --color-pos: #12a150; --color-neg: #dc3a3a; --color-warn: #d98a0b;
+}
+body { @apply bg-slate-50 text-slate-800 antialiased dark:bg-navy-950 dark:text-slate-200; }
+.card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-900; }
+.inp { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-navy-500 focus:ring-2 focus:ring-navy-500/20 dark:border-white/15 dark:bg-navy-800; }
+.btn { @apply inline-flex items-center gap-2 rounded-lg bg-navy-700 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-navy-500 disabled:opacity-50 dark:bg-navy-500 dark:hover:bg-navy-300; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium transition hover:bg-slate-100 dark:border-white/15 dark:hover:bg-white/5; }
+.th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400; }
+.td { @apply px-3 py-2 text-sm; }
+.num { font-variant-numeric: tabular-nums; }
