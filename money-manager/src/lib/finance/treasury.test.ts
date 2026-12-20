@@ -32,8 +32,17 @@ describe('impôt', () => {
   const d = defaultData(), ty = taxYearFor(d.taxYears, 2026);
   it('barème 2026 : 0 jusqu\'à 40 000, 10 % après déduction', () => { expect(annualIncomeTax(40000, ty)).toBe(0); expect(annualIncomeTax(60000, ty)).toBe(2000); });
   it('continuité aux bornes', () => { for (const b of ty.brackets.slice(0, -1)) near(annualIncomeTax(b.upTo!, ty), annualIncomeTax(b.upTo! + 0.01, ty), 0.5); });
-  it('net pour 27 000 DH brut ≈ 19 900 (calcul avant calage)', () => { const p = netFromGross(27000, d.salary, ty); near(p.cnss, 268.8, 0.01); near(p.amo, 610.2, 0.01); expect(p.netComputed).toBeGreaterThan(19500); expect(p.netComputed).toBeLessThan(20500); });
+  it('AMO salariale = brut × taux (quand activée)', () => { const p = netFromGross(27000, { ...d.salary, amoRate: 0.0226 }, ty); near(p.cnss, 268.8, 0.01); near(p.amo, 610.2, 0.01); });
   it('CIMR patronale ne réduit pas le net', () => { const a = netFromGross(27000, d.salary, ty), b = netFromGross(27000, { ...d.salary, cimrEmployerRate: 0.2 }, ty); expect(a.netComputed).toBe(b.netComputed); });
+});
+
+describe('bulletins de paie 2026 (données réelles)', () => {
+  const d = defaultData(), ty = taxYearFor(d.taxYears, 2026);
+  it('brut 27 607,79 → IR 5 629,29 et net 18 672,84 (à 1 centime près)', () => {
+    const p = netFromGross(27607.79, d.salary, ty);
+    near(p.cnss, 268.8, 0.01); near(p.mutualEmployee, 276.08, 0.01); near(p.cimrEmployee, 2760.78, 0.01);
+    near(p.incomeTax, 5629.29, 0.02); near(p.netComputed, 18672.84, 0.03);
+  });
 });
 
 describe('placements', () => {

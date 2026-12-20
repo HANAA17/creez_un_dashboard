@@ -38,7 +38,9 @@ export const useStore = create<State>()(persist((set, get) => ({
   setTheme: t => { set({ theme: t }); document.documentElement.classList.toggle('dark', t === 'dark'); },
   setMonth: m => set({ selectedMonth: m }),
 }), {
-  name: 'money-manager-v1', storage: createJSONStorage(() => storage), version: 1,
+  name: 'money-manager-v1', storage: createJSONStorage(() => storage), version: 2,
+  // v2 : paramètres salariaux recalés sur les bulletins de paie 2026 (CIMR/mutuelle salariales, brut réel)
+  migrate: (st: unknown, v: number) => { const o = st as { data?: AppData }; if (v < 2 && o?.data) { const def = defaultData(); o.data.salary = def.salary; o.data.statuses = { ...o.data.statuses, ...def.statuses }; } return o as State; },
   partialize: s => ({ data: s.data, history: s.history, theme: s.theme }),
   merge: (persisted, current) => {
     const p = persisted as Partial<State> | undefined; if (!p?.data) return current;

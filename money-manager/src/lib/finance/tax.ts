@@ -21,22 +21,23 @@ export function taxYearFor(years: TaxYear[], year: number): TaxYear {
   return years.find(y => y.year === year) ?? [...years].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))[0];
 }
 export interface PayslipResult {
-  gross: number; cnss: number; amo: number; cimrEmployee: number; cimrEmployer: number;
+  gross: number; cnss: number; amo: number; cimrEmployee: number; cimrEmployer: number; mutualEmployee: number; mutualEmployer: number;
   profExpenses: number; netTaxable: number; incomeTax: number; familyDeduction: number;
   netComputed: number; effectiveTaxRate: number;
 }
-/** Salaire net mensuel à partir du brut. Net imposable = brut − frais pro − CNSS − AMO − CIMR salariale ; IR annualisé (÷12). */
+/** Salaire net mensuel à partir du brut. Net imposable = brut − frais pro − CNSS − AMO − CIMR − mutuelle salariales ; IR annualisé (÷12). */
 export function netFromGross(gross: number, s: SalaryAssumptions, ty: TaxYear): PayslipResult {
   const cnss = Math.min(gross, s.cnssCeiling) * s.cnssRate;
   const amo = gross * s.amoRate;
   const cimrEmployee = gross * s.cimrEmployeeRate, cimrEmployer = gross * s.cimrEmployerRate;
+  const mutualEmployee = gross * s.mutualEmployeeRate, mutualEmployer = gross * s.mutualEmployerRate;
   const rate = gross * 12 <= ty.profExpenseThreshold ? ty.profExpenseRateLow : ty.profExpenseRateHigh;
   const profExpenses = Math.min(gross * rate, ty.profExpenseCap / 12);
-  const netTaxable = Math.max(0, gross - profExpenses - cnss - amo - cimrEmployee);
+  const netTaxable = Math.max(0, gross - profExpenses - cnss - amo - cimrEmployee - mutualEmployee);
   const familyDeduction = (Math.min(s.dependents, 6) * ty.familyDeductionPerPerson) / 12;
   const incomeTax = Math.max(0, annualIncomeTax(netTaxable * 12, ty) / 12 - familyDeduction);
-  const netComputed = gross - cnss - amo - cimrEmployee - incomeTax;
-  return { gross, cnss, amo, cimrEmployee, cimrEmployer, profExpenses, netTaxable, incomeTax, familyDeduction, netComputed, effectiveTaxRate: gross ? incomeTax / gross : 0 };
+  const netComputed = gross - cnss - amo - cimrEmployee - mutualEmployee - incomeTax;
+  return { gross, cnss, amo, cimrEmployee, cimrEmployer, mutualEmployee, mutualEmployer, profExpenses, netTaxable, incomeTax, familyDeduction, netComputed, effectiveTaxRate: gross ? incomeTax / gross : 0 };
 }
 /** Écart constant entre net déclaré et net calculé au brut actuel (explique primes, déductions ou paramètres non modélisés). */
 export function calibrationOffset(s: SalaryAssumptions, ty: TaxYear): number {

@@ -12,9 +12,9 @@ export function defaultData(): AppData {
     version: 1,
     profile: { country: 'Maroc', currency: 'MAD', bank: 'Attijariwafa Bank', riskProfile: 'Prudent', safetyReserve: 50000 },
     salary: {
-      grossMonthly: 27000, declaredNetMonthly: 20500, calibrateOnDeclaredNet: true,
+      grossMonthly: 27607.79, declaredNetMonthly: 18672.84, calibrateOnDeclaredNet: true,
       raiseRate: 0.05, raiseMonth: '2027-01', annualBonus: 40000, bonusIsNet: true, bonusMonth: 3,
-      cnssRate: 0.0448, cnssCeiling: 6000, amoRate: 0.0226, cimrEmployeeRate: 0, cimrEmployerRate: 0.1, dependents: 0,
+      cnssRate: 0.0448, cnssCeiling: 6000, amoRate: 0, cimrEmployeeRate: 0.1, cimrEmployerRate: 0.13, mutualEmployeeRate: 0.01, mutualEmployerRate: 0.0559, dependents: 0,
     },
     taxYears: defaultTaxYears(),
     incomeActuals: {},
@@ -67,7 +67,7 @@ export function defaultData(): AppData {
       },
     },
     statuses: {
-      'salary.grossMonthly': 'reel', 'salary.declaredNetMonthly': 'estime', 'salary.raiseRate': 'previsionnel', 'salary.annualBonus': 'estime',
+      'salary.grossMonthly': 'reel', 'salary.declaredNetMonthly': 'reel', 'salary.raiseRate': 'previsionnel', 'salary.annualBonus': 'estime',
       'pockets.initial': 'estime', 'capacity': 'estime', 'property.payments': 'previsionnel', 'property.fees': 'estime', 'car.prices': 'estime', 'credit.rates': 'previsionnel',
     },
   };

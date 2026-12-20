@@ -24,6 +24,7 @@ export interface SalaryAssumptions {
   cnssRate: number; cnssCeiling: number; // plafond mensuel de la base
   amoRate: number;
   cimrEmployeeRate: number; cimrEmployerRate: number;
+  mutualEmployeeRate: number; mutualEmployerRate: number; // mutuelle : déductible du net imposable
   dependents: number;
 }
 
