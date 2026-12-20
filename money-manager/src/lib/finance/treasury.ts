@@ -135,6 +135,8 @@ export function project(data: AppData, o: ProjectionOptions = {}): Projection {
       const reserve = data.pockets.filter(p => p.locked).reduce((a, p) => a + pk[p.id], 0);
       rows.push({ month: m, net, bonus, extra, expenses, contributions: contribTotal, flexAdjust, carPayment, mortgagePayment, otherPayments, pockets: pk, placements: data.placements.reduce((a, x) => a + placementValueAt(x, m, pl.interestTaxRate), 0), liquid, reserve, wealth: liquid + reserve, debtService: debt, dti: net ? debt / net : 0, events, shortfall: Math.max(0, -Math.min(...unlocked.map(id => cash[id])) ), carBalance, mortgageBalance });
     } else {
+      // revenus exceptionnels datés du mois de départ (ex. prime pas encore comprise dans le solde initial)
+      cash[pl.flexPocketId] += data.extraIncomes.filter(x => x.month === m).reduce((a, x) => a + x.amount, 0);
       const pk = pocketsTotal(m); const liquid = unlocked.reduce((a, id) => a + pk[id], 0), reserve = data.pockets.filter(p => p.locked).reduce((a, p) => a + pk[p.id], 0);
       rows.push({ month: m, net, bonus: 0, extra: 0, expenses: 0, contributions: 0, flexAdjust: 0, carPayment: 0, mortgagePayment: 0, otherPayments: 0, pockets: pk, placements: 0, liquid, reserve, wealth: liquid + reserve, debtService: 0, dti: 0, events: ['Point de départ'], shortfall: 0, carBalance: 0, mortgageBalance: 0 });
     }

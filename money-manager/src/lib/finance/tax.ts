@@ -52,11 +52,14 @@ export function netAt(s: SalaryAssumptions, years: TaxYear[], month: string, rai
   const offset = calibrationOffset(s, taxYearFor(years, years[0]?.year ?? 2026));
   return { ...p, offset, net: p.netComputed + offset };
 }
-/** Prime nette : si saisie en brut, estimée au taux marginal (IR + CNSS/AMO plafonnés = AMO seul). */
+/** Prime nette. Si la prime est saisie en brut : CIMR + mutuelle + AMO salariales, puis IR marginal (différence d'IR annuel avec/sans prime).
+ *  Vérifié sur la paie de décembre 2025 (75 798 DH bruts → ≈ 42 500 DH nets). */
 export function bonusNet(s: SalaryAssumptions, years: TaxYear[], month: string): number {
   if (s.bonusIsNet) return s.annualBonus;
   const ty = taxYearFor(years, Number(month.slice(0, 4)));
   const base = netFromGross(grossAt(s, month), s, ty);
-  const x = base.netTaxable * 12, marginal = (ty.brackets.find(b => b.upTo === null || x <= b.upTo) ?? ty.brackets[ty.brackets.length - 1]).rate;
-  return s.annualBonus * (1 - marginal * (1 - ty.profExpenseRateHigh) - s.amoRate);
+  const social = s.annualBonus * (s.cimrEmployeeRate + s.mutualEmployeeRate + s.amoRate);
+  const taxable = s.annualBonus - social;
+  const ir = annualIncomeTax(base.netTaxable * 12 + taxable, ty) - annualIncomeTax(base.netTaxable * 12, ty);
+  return s.annualBonus - social - ir;
 }

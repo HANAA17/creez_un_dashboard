@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { borrowingCapacity, earlyRepayment, monthlyPayment, remainingBalance, schedule, summarize } from './loan';
-import { annualIncomeTax, netFromGross, taxYearFor } from './tax';
+import { annualIncomeTax, bonusNet, netFromGross, taxYearFor } from './tax';
 import { defaultData } from './defaults';
 import { project } from './treasury';
 import { debtScenarios, pickPrudent } from './scenarios';
@@ -42,6 +42,18 @@ describe('bulletins de paie 2026 (données réelles)', () => {
     const p = netFromGross(27607.79, d.salary, ty);
     near(p.cnss, 268.8, 0.01); near(p.mutualEmployee, 276.08, 0.01); near(p.cimrEmployee, 2760.78, 0.01);
     near(p.incomeTax, 5629.29, 0.02); near(p.netComputed, 18672.84, 0.03);
+  });
+});
+
+describe('prime de décembre 2025 (données réelles)', () => {
+  const d = defaultData();
+  it('75 798,24 DH bruts → ≈ 42 500 DH nets (IR marginal + CIMR + mutuelle)', () => {
+    const s = { ...d.salary, grossMonthly: 26407.79, annualBonus: 75798.24, bonusIsNet: false };
+    near(bonusNet(s, d.taxYears, '2025-12'), 42500, 60);
+  });
+  it('un revenu exceptionnel au mois de départ est compté', () => {
+    const base = project(d).rows[0].wealth; const d2 = structuredClone(d); d2.extraIncomes.push({ id: 'x', month: d2.planner.startMonth, label: 'Prime déc. 2026', amount: 40000, status: 'previsionnel' });
+    near(project(d2).rows[0].wealth - base, 40000, 0.01);
   });
 });
 

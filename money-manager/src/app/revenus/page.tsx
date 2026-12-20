@@ -29,7 +29,7 @@ export default function Revenus() {
           <Field label="Net mensuel déclaré (DH)" tag={<StatusTag k="salary.declaredNetMonthly" />}><NumInput value={s.declaredNetMonthly} min={0} onChange={v => set('Net déclaré', x => { x.declaredNetMonthly = v; })} /></Field>
           <Field label="Augmentation prévue" tag={<StatusTag k="salary.raiseRate" />}><PctInput value={s.raiseRate} min={0} max={1} onChange={v => set('Augmentation', x => { x.raiseRate = v; })} /></Field>
           <Field label="Mois d'effet de l'augmentation"><MonthInput value={s.raiseMonth} onChange={v => set('Mois augmentation', x => { x.raiseMonth = v; })} /></Field>
-          <Field label="Prime annuelle (DH)" tag={<StatusTag k="salary.annualBonus" />}><NumInput value={s.annualBonus} min={0} onChange={v => set('Prime', x => { x.annualBonus = v; })} /></Field>
+          <Field label="Prime annuelle (DH)" tag={<StatusTag k="salary.annualBonus" />} hint="Décembre 2025 : ≈ 42 500 DH nets perçus (75 798 DH bruts)"><NumInput value={s.annualBonus} min={0} onChange={v => set('Prime', x => { x.annualBonus = v; })} /></Field>
           <Field label="Mois de versement de la prime (1-12)"><NumInput value={s.bonusMonth} min={1} max={12} onChange={v => set('Mois prime', x => { x.bonusMonth = Math.round(v); })} /></Field>
           <Field label="Cotisation CNSS salariale"><PctInput value={s.cnssRate} min={0} max={0.2} onChange={v => set('CNSS', x => { x.cnssRate = v; })} /></Field>
           <Field label="Plafond mensuel base CNSS (DH)"><NumInput value={s.cnssCeiling} min={0} onChange={v => set('Plafond CNSS', x => { x.cnssCeiling = v; })} /></Field>
