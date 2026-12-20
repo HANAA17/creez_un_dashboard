@@ -38,9 +38,9 @@ export const useStore = create<State>()(persist((set, get) => ({
   setTheme: t => { set({ theme: t }); document.documentElement.classList.toggle('dark', t === 'dark'); },
   setMonth: m => set({ selectedMonth: m }),
 }), {
-  name: 'money-manager-v1', storage: createJSONStorage(() => storage), version: 3,
-  // v3 : prime en décembre (bulletins 2025) ; v2 : paramètres salariaux recalés sur les bulletins de paie 2026 (CIMR/mutuelle salariales, brut réel)
-  migrate: (st: unknown, v: number) => { const o = st as { data?: AppData }; if (v < 3 && o?.data) { const def = defaultData(); o.data.salary = { ...def.salary, annualBonus: def.salary.annualBonus }; o.data.statuses = { ...o.data.statuses, ...def.statuses }; } return o as State; },
+  name: 'money-manager-v1', storage: createJSONStorage(() => storage), version: 4,
+  // v4 : indemnité gasoil en espèces + prime déc. 2026 ; v3 : prime en décembre (bulletins 2025) ; v2 : paramètres salariaux recalés sur les bulletins de paie 2026 (CIMR/mutuelle salariales, brut réel)
+  migrate: (st: unknown, v: number) => { const o = st as { data?: AppData }; if (v < 4 && o?.data) { const def = defaultData(); o.data.salary = { ...def.salary, annualBonus: def.salary.annualBonus }; if (!o.data.extraIncomes?.some(x => x.id === 'prime-2026')) o.data.extraIncomes = [...(o.data.extraIncomes ?? []), ...def.extraIncomes]; o.data.statuses = { ...o.data.statuses, ...def.statuses }; } return o as State; },
   partialize: s => ({ data: s.data, history: s.history, theme: s.theme }),
   merge: (persisted, current) => {
     const p = persisted as Partial<State> | undefined; if (!p?.data) return current;

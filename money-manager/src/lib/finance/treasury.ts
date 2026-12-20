@@ -80,7 +80,7 @@ export function project(data: AppData, o: ProjectionOptions = {}): Projection {
       const otherPayments = data.otherLoans.reduce((a, l) => { const k = diffMonths(l.start, m); return a + (k >= 1 && k <= l.years * 12 ? monthlyPayment(l.principal, l.rate, l.years * 12) + monthlyInsurance(l.principal, l.insuranceRate) : 0); }, 0);
       const mortgagePayment = mortgage > 0 && m > draw && diffMonths(draw, m) <= mortgageMonths ? mortgagePay : 0;
       const contribTotal = Object.values(planned).reduce((a, b) => a + b, 0);
-      const freeCash = net + bonus + extra - expenses - carPayment - otherPayments - mortgagePayment;
+      const freeCash = net + sal.monthlyCashAllowance + bonus + extra - expenses - carPayment - otherPayments - mortgagePayment;
       const gap = freeCash - contribTotal;
       const flexAdjust = gap > 0 ? gap * pl.surplusSharePct : gap;
       const apply: Record<string, number> = { ...planned }; apply[pl.surplusPocketId] = (apply[pl.surplusPocketId] ?? 0) + (gap > 0 ? flexAdjust : 0);

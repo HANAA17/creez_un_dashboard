@@ -11,7 +11,7 @@ import { monthRange } from '@/lib/finance/dates';
 
 export default function Budget() {
   const d = useData(), up = useStore(s => s.update), month = useStore(s => s.selectedMonth), setMonth = useStore(s => s.setMonth);
-  const net = netAt(d.salary, d.taxYears, month).net;
+  const net = netAt(d.salary, d.taxYears, month).net + d.salary.monthlyCashAllowance; // net bulletin + espèces
   const planSpend = d.categories.filter(c => c.kind === 'depense').reduce((a, c) => a + c.planned, 0), planSave = d.categories.filter(c => c.kind === 'epargne').reduce((a, c) => a + c.planned, 0);
   const remaining = net - planSpend - planSave;
   const actualBy = (cid: string, m: string) => d.transactions.filter(t => t.categoryId === cid && t.date.slice(0, 7) === m).reduce((a, t) => a + t.amount, 0);
@@ -29,7 +29,7 @@ export default function Budget() {
   return (<>
     <PageTitle title="Budget mensuel" sub="Budget prévisionnel, dépenses réelles, écarts, reports. Le « reste disponible » est calculé : net − toutes les lignes du budget." right={<div className="w-44"><MonthInput value={month} onChange={setMonth} /></div>} />
     <Grid cols={4}>
-      <Kpi label="Net du mois (estimé)" value={fmtMAD(net)} /><Kpi label="Budget dépenses / réel" value={`${fmtMAD(planSpend)} / ${fmtMAD(totalAct)}`} tone={totalAct > planSpend ? 'neg' : undefined} />
+      <Kpi label="Revenu du mois (net + espèces)" value={fmtMAD(net)} sub={`dont ${fmtMAD(d.salary.monthlyCashAllowance)} en espèces hors bulletin`} /><Kpi label="Budget dépenses / réel" value={`${fmtMAD(planSpend)} / ${fmtMAD(totalAct)}`} tone={totalAct > planSpend ? 'neg' : undefined} />
       <Kpi label="Épargne planifiée" value={fmtMAD(planSave)} tone="pos" /><Kpi label="Reste disponible (calculé)" value={fmtMAD(remaining)} tone={remaining < 0 ? 'neg' : remaining < 300 ? 'warn' : 'pos'} sub="net − dépenses − épargne" />
     </Grid>
     {remaining < 0 && <div className="mt-3"><Alert tone="neg">Le budget dépasse le net de {fmtMAD(-remaining)}. Réduisez une ligne ou augmentez le net.</Alert></div>}

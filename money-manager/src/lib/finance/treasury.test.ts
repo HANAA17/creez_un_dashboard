@@ -57,6 +57,13 @@ describe('prime de décembre 2025 (données réelles)', () => {
   });
 });
 
+describe('revenus en espèces hors bulletin', () => {
+  it("n'augmente pas le net bancable (endettement) mais améliore la trésorerie", () => {
+    const d = defaultData(), a = project({ ...d, salary: { ...d.salary, monthlyCashAllowance: 0 } }), b = project(d);
+    expect(b.rows[1].net).toBe(a.rows[1].net); expect(b.rows.at(-1)!.wealth).toBeGreaterThan(a.rows.at(-1)!.wealth);
+  });
+});
+
 describe('placements', () => {
   it('DAT : intérêts bruts, retenue, net', () => {
     const r = placementReturn({ id: 'x', name: 'DAT', kind: 'DAT', pocketId: 'placements', amount: 100000, rate: 0.03, start: '2027-01-01', end: '2028-01-01', taxRate: 0.3 }, 0.3);

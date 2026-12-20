@@ -14,11 +14,11 @@ export function defaultData(): AppData {
     salary: {
       grossMonthly: 27607.79, declaredNetMonthly: 18672.84, calibrateOnDeclaredNet: true,
       raiseRate: 0.05, raiseMonth: '2027-01', annualBonus: 40000, bonusIsNet: true, bonusMonth: 12,
-      cnssRate: 0.0448, cnssCeiling: 6000, amoRate: 0, cimrEmployeeRate: 0.1, cimrEmployerRate: 0.13, mutualEmployeeRate: 0.01, mutualEmployerRate: 0.0559, dependents: 0,
+      cnssRate: 0.0448, cnssCeiling: 6000, amoRate: 0, cimrEmployeeRate: 0.1, cimrEmployerRate: 0.13, mutualEmployeeRate: 0.01, mutualEmployerRate: 0.0559, dependents: 0, monthlyCashAllowance: 1000,
     },
     taxYears: defaultTaxYears(),
     incomeActuals: {},
-    extraIncomes: [],
+    extraIncomes: [{ id: 'prime-2026', month: '2026-12', label: 'Prime décembre 2026 (non incluse dans les 460 000 DH)', amount: 40000, status: 'previsionnel' }],
     categories: [
       cat('parents', 'Parents', 1000), cat('voiture', 'Frais voiture', 1250), cat('vetements', 'Vêtements', 800), cat('voyages', 'Voyages', 1300, { rollover: true }),
       cat('beaute', 'Beauté', 500), cat('sport', 'Salle de sport', 350), cat('poche', 'Argent de poche', 350), cat('sante', 'Santé', 200),
@@ -67,7 +67,7 @@ export function defaultData(): AppData {
       },
     },
     statuses: {
-      'salary.grossMonthly': 'reel', 'salary.declaredNetMonthly': 'reel', 'salary.raiseRate': 'previsionnel', 'salary.annualBonus': 'estime',
+      'salary.grossMonthly': 'reel', 'salary.declaredNetMonthly': 'reel', 'salary.raiseRate': 'previsionnel', 'salary.annualBonus': 'estime', 'salary.cashAllowance': 'estime',
       'pockets.initial': 'estime', 'capacity': 'estime', 'property.payments': 'previsionnel', 'property.fees': 'estime', 'car.prices': 'estime', 'credit.rates': 'previsionnel',
     },
   };

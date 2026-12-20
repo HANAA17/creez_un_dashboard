@@ -26,6 +26,7 @@ export interface SalaryAssumptions {
   cimrEmployeeRate: number; cimrEmployerRate: number;
   mutualEmployeeRate: number; mutualEmployerRate: number; // mutuelle : déductible du net imposable
   dependents: number;
+  monthlyCashAllowance: number; // revenu en espèces hors bulletin (ex. indemnité gasoil) : compté en trésorerie, pas dans l'endettement
 }
 
 export interface BudgetCategory {
