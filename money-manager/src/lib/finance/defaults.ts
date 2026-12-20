@@ -19,6 +19,7 @@ export function defaultData(): AppData {
     taxYears: defaultTaxYears(),
     incomeActuals: {},
     extraIncomes: [{ id: 'prime-2026', month: '2026-12', label: 'Prime décembre 2026 (non incluse dans les 460 000 DH)', amount: 40000, status: 'previsionnel' }],
+    budgetStart: '2026-12',
     categories: [
       cat('parents', 'Parents', 1000), cat('voiture', 'Frais voiture', 1250), cat('vetements', 'Vêtements', 800), cat('voyages', 'Voyages', 1300, { rollover: true }),
       cat('beaute', 'Beauté', 500), cat('sport', 'Salle de sport', 350), cat('poche', 'Argent de poche', 350), cat('sante', 'Santé', 200),

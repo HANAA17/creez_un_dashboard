@@ -5,6 +5,9 @@ import { useData, useProjection, useStore, newId } from '@/store/useStore';
 import { Alert, Badge, Card, Field, Formulas, Grid, Kpi, MonthInput, NumInput, PageTitle, PctInput, Progress, StatusTag, Table } from '@/components/ui';
 import { fmtDate, fmtMAD, fmtMonth, fmtPct } from '@/lib/finance/format';
 import { CAPITAL_GARANTI, placementReturn } from '@/lib/finance/placements';
+import { accountBalances } from '@/lib/finance/accounts';
+import { deriveImmoSavings } from '@/lib/finance/savings';
+import Link from 'next/link';
 import type { PlacementKind, Status } from '@/lib/finance/types';
 
 const KIND: Record<PlacementKind, string> = { DAT: 'Dépôt à terme (DAT)', CARNET: 'Compte sur carnet', OPCVM_MONETAIRE: 'OPCVM monétaire', AUTRE: 'Autre placement' };
@@ -15,10 +18,25 @@ export default function Epargne() {
   const [pl, setPl] = useState({ name: '', kind: 'DAT' as PlacementKind, pocketId: 'placements', amount: 0, rate: 0.03, start: new Date().toISOString().slice(0, 10), end: '' });
   const contrib = (id: string) => d.categories.filter(c => c.pocketId === id && c.kind === 'epargne').reduce((a, c) => a + c.planned, 0);
   const at = (id: string, m: string | null) => (p.rows.find(r => r.month === (m ?? d.planner.endMonth)) ?? p.rows[p.rows.length - 1]).pockets[id];
+  const accTotal = Object.values(accountBalances(d)).reduce((a, b) => a + b, 0), sv = deriveImmoSavings(d, accTotal, new Date().toISOString().slice(0, 7) < d.budgetStart ? d.budgetStart : new Date().toISOString().slice(0, 7));
   const totalPl = d.placements.reduce((a, x) => a + x.amount, 0), totalNet = d.placements.reduce((a, x) => a + placementReturn(x, d.planner.interestTaxRate).net, 0);
   return (<>
     <PageTitle title="Épargne & placements" sub="Six poches indépendantes. Les versements mensuels viennent des lignes « Épargne » du budget (aucune saisie en double)." />
     <Grid cols={4}><Kpi label="Patrimoine financier" value={fmtMAD(cur.wealth)} tag={<StatusTag k="pockets.initial" />} /><Kpi label="Placements (capital)" value={fmtMAD(totalPl)} /><Kpi label="Intérêts nets estimés des placements" value={fmtMAD(totalNet)} tone="pos" /><Kpi label={`Patrimoine prévu en ${fmtMonth(d.planner.endMonth)}`} value={fmtMAD(p.rows.at(-1)!.wealth)} sub={`Scénario ${d.planner.scenario}`} /></Grid>
+    <Card title="Assistant : retrouver votre épargne réelle (immobilier et voiture)" className="mt-4">
+      <p className="mb-3 text-xs text-slate-500">Principe : l'argent sur vos comptes = épargne + argent déjà réservé aux dépenses (reports des rubriques). En retirant ce qui est réservé, on retrouve l'épargne. Saisissez la réserve et l'épargne voiture que <b>vous connaissez</b> (ci-dessous) : l'immobilier est le solde.</p>
+      <Table head={['Étape', 'Montant', 'Où le corriger']}>
+        <tr><td className="td">① Argent réel sur les comptes (banque + portefeuille + WebPay)</td><td className="td num font-medium">{fmtMAD(sv.accounts, true)}</td><td className="td text-xs"><Link href="/comptes" className="underline">Comptes & espèces</Link></td></tr>
+        <tr><td className="td">② − Reports des rubriques du budget (argent déjà réservé aux dépenses)</td><td className="td num">− {fmtMAD(sv.carriesTotal, true)}</td><td className="td text-xs"><Link href="/budget" className="underline">Budget : « report de départ »</Link></td></tr>
+        <tr><td className="td">③ − Réserve de sécurité réelle</td><td className="td num">− {fmtMAD(sv.reserve, true)}</td><td className="td text-xs">carte « Réserve » ci-dessous</td></tr>
+        <tr><td className="td">④ − Épargne voiture réelle</td><td className="td num">− {fmtMAD(sv.auto, true)}</td><td className="td text-xs">carte « Épargne automobile »</td></tr>
+        <tr><td className="td">⑤ − Autres poches (précaution, placements, libre)</td><td className="td num">− {fmtMAD(sv.others, true)}</td><td className="td text-xs">cartes correspondantes</td></tr>
+        <tr className="bg-slate-50 font-semibold dark:bg-white/5"><td className="td">= Épargne immobilière déduite</td><td className={`td num ${sv.immo < 0 ? 'text-neg' : 'text-pos'}`}>{fmtMAD(sv.immo, true)}</td><td className="td text-xs">actuellement saisie : {fmtMAD(d.pockets.find(p => p.id === 'immo')?.initialBalance ?? 0)}</td></tr>
+      </Table>
+      {sv.immo < 0 ? <div className="mt-3"><Alert tone="neg">Le résultat est négatif : vos poches et reports déclarés dépassent l'argent réel sur les comptes. Vérifiez les soldes des comptes ou les montants saisis.</Alert></div> : null}
+      <div className="mt-3 flex flex-wrap items-center gap-3"><button className="btn" disabled={sv.immo < 0 || Math.abs(sv.immo - (d.pockets.find(p => p.id === 'immo')?.initialBalance ?? 0)) < 0.005} onClick={() => up("Épargne immobilière déduite des comptes", dd => { dd.pockets.find(p => p.id === 'immo')!.initialBalance = Math.round(sv.immo * 100) / 100; })}>Appliquer : épargne immobilière = {fmtMAD(Math.max(0, sv.immo))}</button>
+        <span className="text-xs text-slate-500">Rien n'est modifié sans ce clic. Attention : si le versement immobilier de décembre est encore à payer, cet argent est inclus ici ; s'il est déjà payé, il n'est plus sur le compte.</span></div>
+    </Card>
     <div className="mt-4 grid gap-4 lg:grid-cols-2">
       {d.pockets.map(k => {
         const proj = at(k.id, k.targetDate), pct = k.targetAmount ? proj / k.targetAmount : 0, now = cur.pockets[k.id];

@@ -35,6 +35,7 @@ export interface BudgetCategory {
   planned: number;          // budget mensuel prévisionnel
   pocketId?: string;        // si epargne : poche alimentée
   rollover: boolean;        // report du solde d'un mois à l'autre
+  openingCarry?: number;    // solde reporté au début du suivi (argent déjà mis de côté dans cette rubrique)
   stopsAtCarPurchase?: boolean; // contribution arrêtée à l'achat de la voiture
 }
 export interface Transaction { id: string; date: string; categoryId: string; amount: number; label: string; accountId?: string } // accountId absent = banque
@@ -91,6 +92,7 @@ export interface AppData {
   taxYears: TaxYear[];
   incomeActuals: Record<Month, number>; // net salaire réellement perçu
   extraIncomes: { id: string; month: Month; label: string; amount: number; status: Status }[];
+  budgetStart: Month;       // mois où débute le suivi des reports (les reports de départ valent au début de ce mois)
   categories: BudgetCategory[];
   transactions: Transaction[];
   accounts: Account[];
