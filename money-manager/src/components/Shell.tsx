@@ -2,13 +2,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
-import { LayoutDashboard, Wallet, PiggyBank, Home, Car, Landmark, SlidersHorizontal, Settings2, Database, Moon, Sun, Menu, X, Receipt, Check } from 'lucide-react';
+import { LayoutDashboard, Wallet, PiggyBank, Home, Car, Landmark, SlidersHorizontal, Settings2, Database, Moon, Sun, Menu, X, Receipt, Check, Banknote } from 'lucide-react';
 import clsx from 'clsx';
 import { useStore } from '@/store/useStore';
 
 const NAV = [
   { href: '/', label: 'Tableau de bord', icon: LayoutDashboard }, { href: '/revenus', label: 'Salaire & revenus', icon: Wallet },
-  { href: '/budget', label: 'Budget mensuel', icon: Receipt }, { href: '/epargne', label: 'Épargne & placements', icon: PiggyBank },
+  { href: '/budget', label: 'Budget mensuel', icon: Receipt }, { href: '/comptes', label: 'Comptes & espèces', icon: Banknote }, { href: '/epargne', label: 'Épargne & placements', icon: PiggyBank },
   { href: '/immobilier', label: 'Projet Moubina', icon: Home }, { href: '/auto', label: 'Projet Boreal', icon: Car },
   { href: '/credits', label: 'Crédits & endettement', icon: Landmark }, { href: '/planificateur', label: 'Planificateur', icon: SlidersHorizontal },
   { href: '/hypotheses', label: 'Hypothèses', icon: Settings2 }, { href: '/donnees', label: 'Données & sauvegarde', icon: Database },

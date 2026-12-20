@@ -8,6 +8,7 @@ import { fmtMAD, fmtMonthShort, fmtPct } from '@/lib/finance/format';
 import { debtScenarios, pickPrudent } from '@/lib/finance/scenarios';
 import { useMemo } from 'react';
 import { placementValueAt } from '@/lib/finance/placements';
+import { accountBalances } from '@/lib/finance/accounts';
 
 export default function Dashboard() {
   const d = useData(), p = useProjection(), cur = p.rows[0], r1 = p.rows[1] ?? cur;
@@ -20,6 +21,7 @@ export default function Dashboard() {
   const car = d.car.scenarios.find(s => s.id === d.car.active)!;
   const immoPct = (p.rows.find(r => r.month === cur.month)!.liquid) / propNeed;
   const carPct = (car.resale + (cur.pockets['auto'] ?? 0)) / car.price;
+  const bal = accountBalances(d), cashTotal = Object.values(bal).reduce((a, b) => a + b, 0);
   const debtNow = d.otherLoans.length ? 0 : 0;
   const pie = d.categories.map(c => ({ name: c.name, value: c.planned }));
   const rows = p.rows.map(r => ({ ...r, label: fmtMonthShort(r.month), revenus: r.net + r.bonus + r.extra, depenses: r.expenses + r.debtService, ...Object.fromEntries(d.pockets.map(k => [k.id, Math.max(0, r.pockets[k.id])])) }));
@@ -39,6 +41,7 @@ export default function Dashboard() {
         <Kpi label="Endettement actuel" value={fmtPct(debtNow)} sub="Aucun crédit en cours" />
         <Kpi label="Crédit immobilier estimé" value={fmtMAD(p.mortgage)} tone={p.mortgage > 0 ? 'warn' : 'pos'} sub={`Mensualité ${fmtMAD(p.mortgagePayment)} • ${fmtPct(p.dtiAtRequest, 0)} d'endettement`} />
       </Grid>
+      <div className="mt-4"><Card title="Comptes du quotidien" action={<Link href="/comptes" className="text-xs underline">Gérer</Link>}><div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">{d.accounts.map(a => <div key={a.id}><div className="text-xs text-slate-500">{a.name}</div><div className="num font-semibold">{fmtMAD(bal[a.id])}</div></div>)}<div><div className="text-xs text-slate-500">Total</div><div className="num font-bold text-pos">{fmtMAD(cashTotal)}</div></div></div></Card></div>
       <div className="mt-4"><Grid cols={2}>
         <Card title="Objectif immobilier — Moubina"><div className="flex justify-between text-sm"><span>Épargne disponible / besoin total {fmtMAD(propNeed)}</span><b className="num">{fmtPct(immoPct, 0)}</b></div><div className="mt-2"><Progress v={immoPct} /></div><p className="mt-2 text-xs text-slate-500">Apport projeté à l'échéance finale : {fmtMAD(p.apport)} • reste à financer : {fmtMAD(p.mortgage)}</p></Card>
         <Card title="Objectif automobile — Renault Boreal"><div className="flex justify-between text-sm"><span>Revente C3 + épargne auto / prix {fmtMAD(car.price)}</span><b className="num">{fmtPct(carPct, 0)}</b></div><div className="mt-2"><Progress v={carPct} tone="bg-sky-500" /></div><p className="mt-2 text-xs text-slate-500">Crédit estimé : {fmtMAD(p.carLoan)} • mensualité {fmtMAD(p.carPaymentMonthly)}</p></Card>

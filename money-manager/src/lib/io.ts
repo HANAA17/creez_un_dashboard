@@ -67,7 +67,9 @@ export async function exportXlsx(d: AppData, p: Projection) {
   const add = (n: string, rows: unknown[][]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), n);
   add('Hypothèses', [['Paramètre', 'Valeur'], ['Salaire brut', d.salary.grossMonthly], ['Net déclaré', d.salary.declaredNetMonthly], ['Augmentation', d.salary.raiseRate], ['Prime annuelle', d.salary.annualBonus], ['Rendement global', d.planner.globalSavingsRate], ['Retenue intérêts', d.planner.interestTaxRate], ['Plafond endettement', d.planner.debtCeiling], ['Scénario', d.planner.scenario]]);
   add('Budget', [['Catégorie', 'Type', 'Budget mensuel'], ...d.categories.map(c => [c.name, c.kind, c.planned])]);
-  add('Dépenses', [['Date', 'Catégorie', 'Montant', 'Libellé'], ...d.transactions.map(t => [t.date, d.categories.find(c => c.id === t.categoryId)?.name ?? '', t.amount, t.label])]);
+  add('Dépenses', [['Date', 'Catégorie', 'Montant', 'Libellé', 'Compte'], ...d.transactions.map(t => [t.date, d.categories.find(c => c.id === t.categoryId)?.name ?? '', t.amount, t.label, d.accounts.find(a => a.id === (t.accountId ?? 'banque'))?.name ?? ''])]);
+  add('Comptes', [['Compte', 'Solde de départ'], ...d.accounts.map(a => [a.name, a.initialBalance])]);
+  add('Mouvements', [['Date', 'Type', 'Montant', 'De', 'Vers', 'Libellé'], ...d.movements.map(m => [m.date, m.type, m.amount, m.from ?? '', m.to ?? '', m.label])]);
   add('Poches', [['Poche', 'Solde initial', 'Objectif', 'Date cible'], ...d.pockets.map(k => [k.name, k.initialBalance, k.targetAmount, k.targetDate ?? ''])]);
   add('Placements', [['Nom', 'Type', 'Montant', 'Taux', 'Début', 'Échéance'], ...d.placements.map(x => [x.name, x.kind, x.amount, x.rate, x.start, x.end ?? ''])]);
   add('Trésorerie', [['Mois', 'Net', 'Prime', 'Dépenses', 'Versements', 'Crédits', 'Épargne disponible', 'Réserve', 'Patrimoine', 'Événements'], ...p.rows.map(r => [r.month, Math.round(r.net), Math.round(r.bonus), Math.round(r.expenses), Math.round(r.contributions + r.flexAdjust), Math.round(r.debtService), Math.round(r.liquid), Math.round(r.reserve), Math.round(r.wealth), r.events.join(' | ')])]);

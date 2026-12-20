@@ -37,7 +37,11 @@ export interface BudgetCategory {
   rollover: boolean;        // report du solde d'un mois à l'autre
   stopsAtCarPurchase?: boolean; // contribution arrêtée à l'achat de la voiture
 }
-export interface Transaction { id: string; date: string; categoryId: string; amount: number; label: string }
+export interface Transaction { id: string; date: string; categoryId: string; amount: number; label: string; accountId?: string } // accountId absent = banque
+/** Comptes du quotidien (distincts des poches d'épargne) : banque, portefeuille (espèces), carte WebPay. */
+export interface Account { id: string; name: string; kind: 'banque' | 'especes' | 'carte'; initialBalance: number }
+export type MovementType = 'recu' | 'transfert' | 'frais' | 'ajustement';
+export interface AccountMovement { id: string; date: string; type: MovementType; amount: number; from?: string; to?: string; label: string }
 
 export interface Movement { id: string; date: string; type: 'versement' | 'retrait'; amount: number; note: string; status: Status }
 export interface Pocket {
@@ -89,6 +93,8 @@ export interface AppData {
   extraIncomes: { id: string; month: Month; label: string; amount: number; status: Status }[];
   categories: BudgetCategory[];
   transactions: Transaction[];
+  accounts: Account[];
+  movements: AccountMovement[];
   pockets: Pocket[];
   placements: Placement[];
   property: PropertyProject;

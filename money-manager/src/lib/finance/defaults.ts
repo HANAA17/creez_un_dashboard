@@ -28,6 +28,12 @@ export function defaultData(): AppData {
       cat('claude', 'Claude + Cloud', 250),
     ],
     transactions: [],
+    accounts: [
+      { id: 'banque', name: 'Compte bancaire (Attijariwafa)', kind: 'banque', initialBalance: 0 },
+      { id: 'especes', name: 'Portefeuille (espèces)', kind: 'especes', initialBalance: 0 },
+      { id: 'webpay', name: 'Carte WebPay', kind: 'carte', initialBalance: 0 },
+    ],
+    movements: [],
     pockets: [
       pocket('immo', 'Épargne immobilière', 410000, { targetAmount: 1399560, targetDate: '2029-06' }),
       pocket('auto', 'Épargne automobile', 0, { targetDate: '2028-01' }),
@@ -67,7 +73,7 @@ export function defaultData(): AppData {
       },
     },
     statuses: {
-      'salary.grossMonthly': 'reel', 'salary.declaredNetMonthly': 'reel', 'salary.raiseRate': 'previsionnel', 'salary.annualBonus': 'estime', 'salary.cashAllowance': 'estime',
+      'salary.grossMonthly': 'reel', 'salary.declaredNetMonthly': 'reel', 'salary.raiseRate': 'previsionnel', 'salary.annualBonus': 'estime', 'salary.cashAllowance': 'estime', 'accounts.initial': 'estime',
       'pockets.initial': 'estime', 'capacity': 'estime', 'property.payments': 'previsionnel', 'property.fees': 'estime', 'car.prices': 'estime', 'credit.rates': 'previsionnel',
     },
   };
