@@ -8,6 +8,7 @@ import { axis, kfmt, money, tipStyle } from '@/components/charts';
 import { fmtDate, fmtMAD } from '@/lib/finance/format';
 import { netAt } from '@/lib/finance/tax';
 import { monthRange } from '@/lib/finance/dates';
+import { firstActivityMonth, realSavings } from '@/lib/finance/savings';
 
 export default function Budget() {
   const d = useData(), up = useStore(s => s.update), month = useStore(s => s.selectedMonth), setMonth = useStore(s => s.setMonth);
@@ -25,6 +26,8 @@ export default function Budget() {
   const [nc, setNc] = useState({ name: '', planned: 0, kind: 'depense' as 'depense' | 'epargne', pocketId: 'libre' });
   const [filter, setFilter] = useState('');
   const txs = useMemo(() => d.transactions.filter(t => t.date.slice(0, 7) === month && (!filter || t.categoryId === filter)).sort((a, b) => b.date.localeCompare(a.date)), [d.transactions, month, filter]);
+  const first = firstActivityMonth(d) ?? month, rs = realSavings(d, first < month ? first : month, month), cur = rs[rs.length - 1];
+  const cumSaved = rs.reduce((a, r) => a + r.saved, 0), cumPlanned = rs.reduce((a, r) => a + r.planned, 0), isNow = month === new Date().toISOString().slice(0, 7);
   const chart = lines.filter(l => l.c.kind === 'depense').map(l => ({ n: l.c.name, Budget: l.avail, Réel: l.act }));
   return (<>
     <PageTitle title="Budget mensuel" sub="Budget prévisionnel, dépenses réelles, écarts, reports. Le « reste disponible » est calculé : net − toutes les lignes du budget." right={<div className="w-44"><MonthInput value={month} onChange={setMonth} /></div>} />
@@ -35,7 +38,7 @@ export default function Budget() {
     {remaining < 0 && <div className="mt-3"><Alert tone="neg">Le budget dépasse le net de {fmtMAD(-remaining)}. Réduisez une ligne ou augmentez le net.</Alert></div>}
     {over.length > 0 && <div className="mt-3"><Alert tone="warn">Dépassements en {month} : {over.map(o => `${o.c.name} (+${fmtMAD(-o.gap)})`).join(', ')}.</Alert></div>}
     <div className="mt-4"><Card title="Catégories — budget vs réel">
-      <Table head={['Catégorie', 'Type', 'Budget / mois', 'Report', 'Réel du mois', 'Écart', 'Report ?', '']}>
+      <Table head={['Rubrique', 'Type', 'Budget / mois', 'Report', 'Réel du mois', 'Reste de la rubrique', 'Report ?', '']}>
         {lines.map(l => <tr key={l.c.id}>
           <td className="td"><input className="inp !py-1" value={l.c.name} onChange={e => up('Renommer catégorie', dd => { dd.categories.find(x => x.id === l.c.id)!.name = e.target.value; })} /></td>
           <td className="td text-xs">{l.c.kind === 'epargne' ? <span title="Alimente une poche d'épargne">Épargne → {d.pockets.find(p => p.id === l.c.pocketId)?.name}</span> : 'Dépense'}</td>
@@ -51,6 +54,17 @@ export default function Budget() {
         <Field label="Poche (si épargne)"><select className="inp" disabled={nc.kind === 'depense'} value={nc.pocketId} onChange={e => setNc({ ...nc, pocketId: e.target.value })}>{d.pockets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
         <button className="btn justify-center" disabled={!nc.name.trim()} onClick={() => { up('Ajout catégorie', dd => { dd.categories.push({ id: newId(), name: nc.name.trim(), kind: nc.kind, planned: nc.planned, rollover: false, pocketId: nc.kind === 'epargne' ? nc.pocketId : undefined }); }); setNc({ ...nc, name: '', planned: 0 }); }}><Plus size={14} />Ajouter</button></div>
       <Formulas lines={['Reste disponible = net du mois − Σ budgets des catégories (dépenses et épargne)', 'Écart = (budget + report) − dépenses réelles ; négatif = dépassement', 'Report (si activé) : solde non dépensé des mois précédents, cumulé depuis la première dépense saisie', "Les lignes « Épargne » alimentent automatiquement la poche liée : le versement mensuel n'est saisi qu'ici."]} />
+    </Card></div>
+    <div className="mt-4"><Card title="Épargne réelle — ce qui reste vraiment après les dépenses" action={<span className="text-xs text-slate-500">{isNow ? 'mois en cours : provisoire' : ''}</span>}>
+      <Grid cols={4}>
+        <Kpi label={`Revenus de ${month}`} value={fmtMAD(cur.income)} sub={cur.incomeReal ? 'net réel saisi + espèces' : 'net estimé + espèces'} />
+        <Kpi label="Dépenses réelles saisies" value={fmtMAD(cur.spent)} sub={`budget ${fmtMAD(planSpend)}`} />
+        <Kpi label="Épargne réelle du mois" value={fmtMAD(cur.saved)} tone={cur.saved >= cur.planned ? 'pos' : 'warn'} sub={`planifiée ${fmtMAD(cur.planned)} • écart ${fmtMAD(cur.gap)}`} />
+        <Kpi label={`Épargne réelle cumulée (${rs.length} mois)`} value={fmtMAD(cumSaved)} tone={cumSaved >= cumPlanned ? 'pos' : 'warn'} sub={`planifiée ${fmtMAD(cumPlanned)} • depuis ${first < month ? first : month}`} />
+      </Grid>
+      {d.transactions.length === 0 && <div className="mt-3"><Alert tone="info">Aucune dépense saisie : l'épargne réelle est pour l'instant égale au revenu. Saisissez vos dépenses (ici ou dans Comptes & espèces) pour obtenir le vrai montant.</Alert></div>}
+      <div className="mt-3 max-h-64 overflow-auto"><Table head={['Mois', 'Revenus', 'Dépenses réelles', 'Épargne réelle', 'Épargne planifiée', 'Écart']}>{[...rs].reverse().map(r => <tr key={r.month}><td className="td">{r.month}</td><td className="td num">{fmtMAD(r.income)}{!r.incomeReal && <span className="ml-1 text-[10px] text-slate-400">est.</span>}</td><td className="td num">{fmtMAD(r.spent)}</td><td className="td num font-medium">{fmtMAD(r.saved)}</td><td className="td num">{fmtMAD(r.planned)}</td><td className={`td num ${r.gap >= 0 ? 'text-pos' : 'text-neg'}`}>{fmtMAD(r.gap)}</td></tr>)}</Table></div>
+      <Formulas lines={['Épargne réelle du mois = revenus du mois − dépenses réellement saisies (toutes les rubriques de dépense)', "Le reste de chaque rubrique (budget − réel) est ce qui n'a pas été dépensé : il s'ajoute à l'épargne. Un dépassement la réduit.", 'Revenus = net réel saisi dans Salaire & revenus (sinon net estimé du bulletin) + indemnité en espèces', "Fiable seulement si toutes vos dépenses sont saisies. Pour vérifier, comparez avec la variation de vos soldes dans Comptes & espèces. Ce calcul n'ajoute rien aux poches d'épargne : il vous informe."]} />
     </Card></div>
     <div className="mt-4 grid gap-4 lg:grid-cols-2">
       <Card title="Saisir une dépense réelle">

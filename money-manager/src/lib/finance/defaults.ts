@@ -34,6 +34,7 @@ export function defaultData(): AppData {
       { id: 'webpay', name: 'Carte WebPay', kind: 'carte', initialBalance: 0 },
     ],
     movements: [],
+    autoSalary: { enabled: true, accountId: 'banque', day: 28, fromMonth: '2026-12' },
     pockets: [
       pocket('immo', 'Épargne immobilière', 410000, { targetAmount: 1399560, targetDate: '2029-06' }),
       pocket('auto', 'Épargne automobile', 0, { targetDate: '2028-01' }),

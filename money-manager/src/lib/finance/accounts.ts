@@ -1,10 +1,20 @@
 import type { AppData, AccountMovement } from './types';
+import { monthRange } from './dates';
+import { netAt } from './tax';
 
 export const DEFAULT_ACCOUNT = 'banque';
+type Src = Pick<AppData, 'accounts' | 'movements' | 'transactions' | 'categories' | 'salary' | 'taxYears' | 'incomeActuals' | 'autoSalary'>;
+export interface SalaryCredit { date: string; month: string; amount: number; real: boolean }
+/** Salaires crédités automatiquement (calculés, jamais stockés) : net du bulletin, ou net réel saisi dans « Salaire & revenus ». */
+export function salaryCredits(d: Pick<AppData, 'salary' | 'taxYears' | 'incomeActuals' | 'autoSalary'>, asOf = new Date().toISOString().slice(0, 10)): SalaryCredit[] {
+  const a = d.autoSalary; if (!a?.enabled || asOf.slice(0, 7) < a.fromMonth) return [];
+  const day = String(Math.min(28, Math.max(1, Math.round(a.day)))).padStart(2, '0');
+  return monthRange(a.fromMonth, asOf.slice(0, 7)).map(m => ({ month: m, date: `${m}-${day}`, real: d.incomeActuals[m] !== undefined, amount: d.incomeActuals[m] ?? netAt(d.salary, d.taxYears, m).net })).filter(c => c.date <= asOf);
+}
 const accOf = (t: { accountId?: string }) => t.accountId ?? DEFAULT_ACCOUNT;
 
 /** Solde = initial + virements reçus + transferts entrants − transferts sortants − frais − dépenses payées avec ce compte ± ajustements. */
-export function accountBalances(d: Pick<AppData, 'accounts' | 'movements' | 'transactions'>): Record<string, number> {
+export function accountBalances(d: Src, asOf?: string): Record<string, number> {
   const b: Record<string, number> = Object.fromEntries(d.accounts.map(a => [a.id, a.initialBalance]));
   const add = (id: string | undefined, v: number) => { if (id !== undefined && id in b) b[id] += v; };
   for (const m of d.movements) {
@@ -13,11 +23,12 @@ export function accountBalances(d: Pick<AppData, 'accounts' | 'movements' | 'tra
     else if (m.type === 'frais') add(m.from, -m.amount);
   }
   for (const t of d.transactions) add(accOf(t), -t.amount);
+  for (const c of salaryCredits(d, asOf)) add(d.autoSalary.accountId, c.amount);
   return b;
 }
-export interface StatementLine { date: string; label: string; delta: number; balance: number; kind: string; id: string; source: 'movement' | 'expense' }
+export interface StatementLine { date: string; label: string; delta: number; balance: number; kind: string; id: string; source: 'movement' | 'expense' | 'auto' }
 /** Relevé d'un compte avec solde courant (ordre chronologique). */
-export function statement(d: Pick<AppData, 'accounts' | 'movements' | 'transactions' | 'categories'>, accountId: string): StatementLine[] {
+export function statement(d: Src, accountId: string, asOf?: string): StatementLine[] {
   const name = (id?: string) => d.accounts.find(a => a.id === id)?.name ?? '?';
   const lines: Omit<StatementLine, 'balance'>[] = [];
   for (const m of d.movements) {
@@ -28,6 +39,7 @@ export function statement(d: Pick<AppData, 'accounts' | 'movements' | 'transacti
     if (m.type === 'transfert' && m.to === accountId) lines.push({ date: m.date, label: `Depuis ${name(m.from)}${m.label ? ' — ' + m.label : ''}`, delta: m.amount, kind: 'Transfert entrant', id: m.id, source: 'movement' });
   }
   for (const t of d.transactions) if (accOf(t) === accountId) lines.push({ date: t.date, label: `${d.categories.find(c => c.id === t.categoryId)?.name ?? 'Dépense'}${t.label ? ' — ' + t.label : ''}`, delta: -t.amount, kind: 'Dépense', id: t.id, source: 'expense' });
+  if (d.autoSalary?.accountId === accountId) for (const c of salaryCredits(d, asOf)) lines.push({ date: c.date, label: `Salaire net ${c.month} (${c.real ? 'réel saisi' : 'estimé'})`, delta: c.amount, kind: 'Salaire (auto)', id: `sal-${c.month}`, source: 'auto' });
   lines.sort((a, b) => a.date.localeCompare(b.date));
   let bal = d.accounts.find(a => a.id === accountId)?.initialBalance ?? 0;
   return lines.map(l => ({ ...l, balance: (bal += l.delta) }));

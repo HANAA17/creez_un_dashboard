@@ -2,8 +2,26 @@ import { describe, expect, it } from 'vitest';
 import { accountBalances, statement, validateMovement } from './accounts';
 import { defaultData } from './defaults';
 
-const base = () => { const d = defaultData(); d.accounts[0].initialBalance = 10000; return d; };
+const base = () => { const d = defaultData(); d.accounts[0].initialBalance = 10000; d.autoSalary.enabled = false; return d; };
 const mv = (d: ReturnType<typeof base>, m: Parameters<typeof validateMovement>[1]) => d.movements.push({ id: String(d.movements.length), ...m });
+
+describe('salaire automatique', () => {
+  it('crédite le net chaque mois à la date prévue, pas avant', () => {
+    const d = base(); d.autoSalary = { enabled: true, accountId: 'banque', day: 28, fromMonth: '2027-01' };
+    expect(accountBalances(d, '2027-01-27').banque).toBe(10000);
+    const one = accountBalances(d, '2027-01-28').banque - 10000; expect(one).toBeGreaterThan(18000);
+    expect(accountBalances(d, '2027-03-30').banque - 10000).toBeCloseTo(one * 3 + 0, -3);
+  });
+  it('utilise le net réel saisi quand il existe, et peut être désactivé', () => {
+    const d = base(); d.autoSalary = { enabled: true, accountId: 'banque', day: 5, fromMonth: '2027-01' }; d.incomeActuals['2027-01'] = 19000;
+    expect(accountBalances(d, '2027-01-10').banque).toBe(29000);
+    d.autoSalary.enabled = false; expect(accountBalances(d, '2027-01-10').banque).toBe(10000);
+  });
+  it('le relevé reste cohérent avec le solde', () => {
+    const d = base(); d.autoSalary = { enabled: true, accountId: 'banque', day: 5, fromMonth: '2027-01' };
+    expect(statement(d, 'banque', '2027-02-10').at(-1)!.balance).toBeCloseTo(accountBalances(d, '2027-02-10').banque, 2);
+  });
+});
 
 describe('comptes du quotidien', () => {
   it('retrait banque → portefeuille : le total est conservé', () => {

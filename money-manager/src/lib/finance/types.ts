@@ -94,6 +94,7 @@ export interface AppData {
   categories: BudgetCategory[];
   transactions: Transaction[];
   accounts: Account[];
+  autoSalary: { enabled: boolean; accountId: string; day: number; fromMonth: Month }; // crédit automatique du net chaque mois (estimé ou réel saisi)
   movements: AccountMovement[];
   pockets: Pocket[];
   placements: Placement[];

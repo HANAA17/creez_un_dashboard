@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Banknote, CreditCard, Landmark, Trash2 } from 'lucide-react';
 import { useData, useStore, newId } from '@/store/useStore';
 import { Alert, Card, Field, Formulas, Grid, Kpi, NumInput, PageTitle, StatusTag, Table } from '@/components/ui';
-import { accountBalances, statement, validateMovement } from '@/lib/finance/accounts';
+import { accountBalances, salaryCredits, statement, validateMovement } from '@/lib/finance/accounts';
 import { fmtDate, fmtMAD } from '@/lib/finance/format';
 import type { AccountMovement } from '@/lib/finance/types';
 
@@ -23,6 +23,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function Comptes() {
   const d = useData(), up = useStore(s => s.update);
   const bal = useMemo(() => accountBalances(d), [d]);
+  const credits = salaryCredits(d);
   const total = Object.values(bal).reduce((a, b) => a + b, 0);
   const [p, setP] = useState<Preset>('retrait');
   const [f, setF] = useState({ date: today(), amount: 0, from: 'banque', to: 'especes', account: 'banque', categoryId: d.categories.find(c => c.kind === 'depense')?.id ?? '', label: '', fee: 0, real: 0 });
@@ -88,12 +89,19 @@ export default function Comptes() {
         <Formulas lines={['Solde = solde de départ + virements reçus + transferts entrants − transferts sortants − frais − dépenses payées avec ce compte ± ajustements', 'Une dépense saisie ici ou dans Budget mensuel est la même donnée : elle compte une seule fois dans le budget et dans le compte.', "Les dépenses sans compte précisé (anciennes saisies, imports) sont rattachées à la banque."]} />
       </Card>
     </div>
+    <div className="mt-4"><Card title="Salaire crédité automatiquement" action={<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={d.autoSalary.enabled} onChange={e => up('Salaire automatique', dd => { dd.autoSalary.enabled = e.target.checked; })} />Activé</label>}>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4"><Field label="Compte crédité"><select className="inp" value={d.autoSalary.accountId} onChange={e => up('Compte salaire', dd => { dd.autoSalary.accountId = e.target.value; })}>{d.accounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
+        <Field label="Jour du mois (1-28)"><NumInput value={d.autoSalary.day} min={1} max={28} onChange={v => up('Jour salaire', dd => { dd.autoSalary.day = Math.round(v); })} /></Field>
+        <Field label="À partir de" hint="Mois suivant la date de vos soldes de départ"><input type="month" className="inp" value={d.autoSalary.fromMonth} onChange={e => e.target.value && up('Début salaire auto', dd => { dd.autoSalary.fromMonth = e.target.value; })} /></Field>
+        <div className="text-xs text-slate-500">{credits.length ? <>Déjà crédité : <b>{credits.length}</b> mois, total <b>{fmtMAD(credits.reduce((a, c) => a + c.amount, 0), true)}</b>.</> : 'Aucun salaire encore crédité.'}</div></div>
+      <p className="mt-2 text-xs text-slate-500">Montant = net du bulletin ({fmtMAD(d.salary.declaredNetMonthly, true)} estimé), remplacé par le net réellement perçu si vous le saisissez dans « Salaire & revenus » (historique mensuel). Important : choisissez « À partir de » après la date de vos soldes de départ, sinon un salaire déjà encaissé serait compté deux fois. Rien n'est enregistré dans la liste des opérations : le calcul se met à jour tout seul.</p>
+    </Card></div>
     <div className="mt-4"><Card title="Relevé du compte" action={<select className="inp !w-auto !py-1" value={view} onChange={e => setView(e.target.value)}>{d.accounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select>}>
       <div className="max-h-96 overflow-auto"><Table head={['Date', 'Type', 'Détail', 'Mouvement', 'Solde', '']}>
         <tr className="text-slate-500"><td className="td" colSpan={4}>Solde de départ</td><td className="td num">{fmtMAD(d.accounts.find(a => a.id === view)?.initialBalance ?? 0, true)}</td><td /></tr>
         {lines.length === 0 && <tr><td className="td text-slate-400" colSpan={6}>Aucune opération sur ce compte.</td></tr>}
         {lines.map(l => <tr key={l.source + l.id + l.kind}><td className="td whitespace-nowrap">{fmtDate(l.date)}</td><td className="td text-xs">{l.kind}</td><td className="td">{l.label}</td><td className={`td num ${l.delta >= 0 ? 'text-pos' : 'text-neg'}`}>{l.delta >= 0 ? '+' : ''}{fmtMAD(l.delta, true)}</td><td className="td num">{fmtMAD(l.balance, true)}</td>
-          <td className="td"><button aria-label="Supprimer" onClick={() => { if (confirm('Supprimer cette opération ?')) up('Suppression opération', dd => { if (l.source === 'expense') dd.transactions = dd.transactions.filter(t => t.id !== l.id); else dd.movements = dd.movements.filter(m => m.id !== l.id); }); }}><Trash2 size={14} className="text-neg" /></button></td></tr>)}
+          <td className="td">{l.source === 'auto' ? <span className="text-[10px] text-slate-400">auto</span> : <button aria-label="Supprimer" onClick={() => { if (confirm('Supprimer cette opération ?')) up('Suppression opération', dd => { if (l.source === 'expense') dd.transactions = dd.transactions.filter(t => t.id !== l.id); else dd.movements = dd.movements.filter(m => m.id !== l.id); }); }}><Trash2 size={14} className="text-neg" /></button>}</td></tr>)}
       </Table></div>
     </Card></div>
   </>);
