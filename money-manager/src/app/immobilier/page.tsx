@@ -38,6 +38,7 @@ export default function Immobilier() {
             <td className="td num">{dueRows[i].liquid !== undefined ? <span className={dueRows[i].alert ? 'text-neg' : 'text-pos'}>{fmtMAD(dueRows[i].liquid!)}</span> : '—'}</td>
             <td className="td"><button aria-label="Supprimer" disabled={pr.payments.length <= 1} onClick={() => up('Suppression échéance', dd => { dd.property.payments.splice(i, 1); })}><Trash2 size={14} className="text-neg" /></button></td></tr>)}
         </Table>
+        <p className="mt-2 text-xs text-slate-500">« Payé / réel » sur une échéance du mois de départ ({fmtMonth(d.planner.startMonth)}) signifie qu'elle est <b>déjà déduite</b> des soldes que vous avez saisis : elle ne sera pas retirée une seconde fois. Laissez « Prévisionnel » si elle reste à payer.</p>
         <button className="btn-ghost mt-3" onClick={() => up('Ajout échéance', dd => { dd.property.payments.push({ id: newId(), label: 'Nouvelle échéance', date: dd.planner.endMonth, amount: 0, status: 'previsionnel' }); })}><Plus size={14} />Ajouter une échéance</button>
         <div className="mt-4 grid grid-cols-2 gap-2"><Field label="Frais d'acquisition provisionnels" tag={<StatusTag k="property.fees" />}><NumInput value={pr.acquisitionFees} min={0} suffix="DH" onChange={v => up('Frais acquisition', dd => { dd.property.acquisitionFees = v; })} /></Field>
           <Field label="Mois de paiement des frais"><MonthInput value={pr.feesMonth} onChange={v => up('Mois frais', dd => { dd.property.feesMonth = v; })} /></Field>

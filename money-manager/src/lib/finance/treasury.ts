@@ -137,8 +137,17 @@ export function project(data: AppData, o: ProjectionOptions = {}): Projection {
     } else {
       // revenus exceptionnels datés du mois de départ (ex. prime pas encore comprise dans le solde initial)
       cash[pl.flexPocketId] += data.extraIncomes.filter(x => x.month === m).reduce((a, x) => a + x.amount, 0);
+      // échéance immobilière du mois de départ : déduite sauf si marquée « payée » (déjà absente des soldes saisis)
+      const events0 = ['Point de départ'];
+      let due0 = data.property.payments.filter(p => p.date === m && p.status !== 'reel').reduce((a, p) => a + p.amount, 0) * d.propertyPriceFactor;
+      if (feeMonth === m) due0 += data.property.acquisitionFees * d.propertyPriceFactor;
+      if (due0 > 0) {
+        const pool0 = unlocked.reduce((a, id) => a + cash[id], 0);
+        if (pool0 - pl.minCashBuffer < due0) alerts.push({ month: m, msg: `Épargne disponible insuffisante : il manque ${Math.round(due0 - (pool0 - pl.minCashBuffer))} DH pour l'échéance de ${Math.round(due0)} DH.` });
+        drainSmart(due0); events0.push(`Échéance immobilière ${Math.round(due0)}`);
+      }
       const pk = pocketsTotal(m); const liquid = unlocked.reduce((a, id) => a + pk[id], 0), reserve = data.pockets.filter(p => p.locked).reduce((a, p) => a + pk[p.id], 0);
-      rows.push({ month: m, net, bonus: 0, extra: 0, expenses: 0, contributions: 0, flexAdjust: 0, carPayment: 0, mortgagePayment: 0, otherPayments: 0, pockets: pk, placements: 0, liquid, reserve, wealth: liquid + reserve, debtService: 0, dti: 0, events: ['Point de départ'], shortfall: 0, carBalance: 0, mortgageBalance: 0 });
+      rows.push({ month: m, net, bonus: 0, extra: 0, expenses: 0, contributions: 0, flexAdjust: 0, carPayment: 0, mortgagePayment: 0, otherPayments: 0, pockets: pk, placements: 0, liquid, reserve, wealth: liquid + reserve, debtService: 0, dti: 0, events: events0, shortfall: 0, carBalance: 0, mortgageBalance: 0 });
     }
   });
   const peakDti = Math.max(dtiAtRequest, ...rows.map(r => r.dti));

@@ -60,8 +60,14 @@ describe('prime de décembre 2025 (données réelles)', () => {
 describe('revenus en espèces hors bulletin', () => {
   it("n'augmente pas le net bancable (endettement) mais améliore la trésorerie", () => {
     const d = defaultData(), a = project({ ...d, salary: { ...d.salary, monthlyCashAllowance: 0 } }), b = project(d);
-    expect(b.rows[1].net).toBe(a.rows[1].net); expect(b.rows.at(-1)!.wealth).toBeGreaterThan(a.rows.at(-1)!.wealth);
+    expect(b.rows[1].net).toBe(a.rows[1].net); expect(b.mortgage).toBeLessThan(a.mortgage); // plus de trésorerie → moins à emprunter
   });
+});
+
+describe('échéance du mois de départ', () => {
+  const mk = (status: 'previsionnel' | 'reel') => { const d = defaultData(); d.property.payments[0] = { ...d.property.payments[0], date: d.planner.startMonth, amount: 100000, status }; return d; };
+  it('à payer : déduite du patrimoine de départ', () => { const z = defaultData(); z.property.payments[0].amount = 0; const a = project(z).rows[0].wealth, b = project(mk('previsionnel')).rows[0].wealth; expect(a - b).toBeCloseTo(100000, 0); });
+  it('déjà payée : non déduite une seconde fois', () => { const base = defaultData(); base.property.payments[0].amount = 0; expect(project(mk('reel')).rows[0].wealth).toBeCloseTo(project(base).rows[0].wealth, 0); });
 });
 
 describe('placements', () => {

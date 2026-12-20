@@ -46,7 +46,9 @@ export function defaultData(): AppData {
     placements: [],
     property: {
       payments: [
-        { id: 'p1', label: 'Premier paiement', date: '2027-08', amount: 520000, status: 'previsionnel' },
+        { id: 'p1a', label: '1er paiement — versement 1/3', date: '2026-12', amount: 262000, status: 'previsionnel' },
+        { id: 'p1b', label: '1er paiement — versement 2/3', date: '2027-04', amount: 131000, status: 'previsionnel' },
+        { id: 'p1c', label: '1er paiement — versement 3/3', date: '2027-08', amount: 131000, status: 'previsionnel' },
         { id: 'p2', label: 'Deuxième paiement', date: '2029-06', amount: 788000, status: 'previsionnel' },
       ],
       acquisitionFees: 91560, feesMonth: '2029-06',

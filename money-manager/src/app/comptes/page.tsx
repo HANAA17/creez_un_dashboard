@@ -20,10 +20,12 @@ const PRESETS: { k: Preset; label: string; hint: string }[] = [
 const ICON = { banque: Landmark, especes: Banknote, carte: CreditCard };
 const today = () => new Date().toISOString().slice(0, 10);
 
+const total0 = (b: Record<string, number>) => Object.values(b).reduce((a, x) => a + x, 0);
 export default function Comptes() {
   const d = useData(), up = useStore(s => s.update);
   const bal = useMemo(() => accountBalances(d), [d]);
   const credits = salaryCredits(d);
+  const pocketsTotal = d.pockets.reduce((a, k) => a + k.initialBalance, 0) + d.placements.reduce((a, x) => a + x.amount, 0), gapPockets = total0(bal) - pocketsTotal;
   const total = Object.values(bal).reduce((a, b) => a + b, 0);
   const [p, setP] = useState<Preset>('retrait');
   const [f, setF] = useState({ date: today(), amount: 0, from: 'banque', to: 'especes', account: 'banque', categoryId: d.categories.find(c => c.kind === 'depense')?.id ?? '', label: '', fee: 0, real: 0 });
@@ -89,6 +91,11 @@ export default function Comptes() {
         <Formulas lines={['Solde = solde de départ + virements reçus + transferts entrants − transferts sortants − frais − dépenses payées avec ce compte ± ajustements', 'Une dépense saisie ici ou dans Budget mensuel est la même donnée : elle compte une seule fois dans le budget et dans le compte.', "Les dépenses sans compte précisé (anciennes saisies, imports) sont rattachées à la banque."]} />
       </Card>
     </div>
+    <div className="mt-4"><Card title="Rapprochement : comptes réels ↔ poches d'épargne">
+      <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3"><div><div className="text-xs text-slate-500">Argent réel sur les comptes</div><div className="num text-lg font-bold">{fmtMAD(total0(bal), true)}</div></div><div><div className="text-xs text-slate-500">Épargne déclarée dans les poches (soldes de départ + placements)</div><div className="num text-lg font-bold">{fmtMAD(pocketsTotal, true)}</div></div><div><div className="text-xs text-slate-500">Écart = argent du quotidien non affecté à l'épargne</div><div className={`num text-lg font-bold ${gapPockets < 0 ? 'text-neg' : ''}`}>{fmtMAD(gapPockets, true)}</div></div></div>
+      {gapPockets < 0 ? <div className="mt-3"><Alert tone="neg">Vos poches d'épargne déclarent {fmtMAD(-gapPockets)} de plus que l'argent présent sur vos comptes : corrigez les soldes de départ des poches (page Épargne) ou des comptes.</Alert></div>
+        : <p className="mt-3 text-xs text-slate-500">Les soldes bancaires sont l'endroit où se trouve l'argent ; les poches indiquent à quoi il est destiné (immobilier, voiture, réserve…). Un écart faible est normal : c'est la monnaie du quotidien. Un écart élevé signifie qu'une partie de l'argent n'est affectée à aucune poche.</p>}
+    </Card></div>
     <div className="mt-4"><Card title="Salaire crédité automatiquement" action={<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={d.autoSalary.enabled} onChange={e => up('Salaire automatique', dd => { dd.autoSalary.enabled = e.target.checked; })} />Activé</label>}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4"><Field label="Compte crédité"><select className="inp" value={d.autoSalary.accountId} onChange={e => up('Compte salaire', dd => { dd.autoSalary.accountId = e.target.value; })}>{d.accounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></Field>
         <Field label="Jour du mois (1-28)"><NumInput value={d.autoSalary.day} min={1} max={28} onChange={v => up('Jour salaire', dd => { dd.autoSalary.day = Math.round(v); })} /></Field>
